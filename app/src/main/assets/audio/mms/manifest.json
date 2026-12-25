@@ -1,0 +1,863 @@
+{
+  "version": 1,
+  "model": "facebook/mms-tts-udm",
+  "speaker": "mms",
+  "modelSha256": "bebc3e4c0cd30fddb159f53bef822b5119da220cf8de73ba4aa69906f8d530c4",
+  "sampleRate": 16000,
+  "format": "mono PCM16 WAV",
+  "sourceSha256": "f7d9e9a5ea1956a3db24d43475739182b8642b5fe8924fd40aa0a37d65a0e8b7",
+  "torchVersion": "2.6.0+cpu",
+  "modelUrl": "https://huggingface.co/facebook/mms-tts-udm",
+  "license": "CC-BY-NC-4.0",
+  "pronunciationReview": "Not independently reviewed by a native Udmurt speaker.",
+  "items": [
+    {
+      "text": "Ӟечбуресь",
+      "key": "ӟечбуресь",
+      "file": "c73a2f9df292dc1183f31defd4fdbba9d8cce0035687411de7a5e47ef2620326.wav",
+      "sha256": "74020e8ab2984a0b021571b817e6dbf273632d362a68911fd868151b7c71c736",
+      "durationMs": 1296,
+      "modelText": "ӟечбуресь"
+    },
+    {
+      "text": "Умоесь",
+      "key": "умоесь",
+      "file": "5c4e85a11b61fc8a4bb8b18a22a64a6ceddfce4679e246d86ff15e5d95e41c0b.wav",
+      "sha256": "ba03d6300b3c51a6648bb082585d0ee0c015731c4f54f1e0ae3c671d6130890f",
+      "durationMs": 1184,
+      "modelText": "умоесь"
+    },
+    {
+      "text": "Чырткем",
+      "key": "чырткем",
+      "file": "05670715666df8cf10ef198391b908e18b652808e116738e56385827db73e222.wav",
+      "sha256": "59c9a225ff1e0f1845194353e3472994c5631093fd28f267028751cd314492c2",
+      "durationMs": 1360,
+      "modelText": "чырткем"
+    },
+    {
+      "text": "Салам",
+      "key": "салам",
+      "file": "0f219de383c4abb5ab14047920432a919c291f9d2286ba20382fd77b9193cf0b.wav",
+      "sha256": "cdb6983e455efc49a6c9bfef8151c1b2c620e166827d7ba67264d28f866ee2dd",
+      "durationMs": 1248,
+      "modelText": "салам"
+    },
+    {
+      "text": "Бур ӵукна",
+      "key": "бур ӵукна",
+      "file": "0af07d74fd94b00470f7294801a9ea82d493e7eaf8574d052fb880ecdbc9fa58.wav",
+      "sha256": "56cab222763a48249df17066d937c39903d6c5a815e4faa9b6c415f3ffbf90ec",
+      "durationMs": 1376,
+      "modelText": "бур ӵукна"
+    },
+    {
+      "text": "Тау",
+      "key": "тау",
+      "file": "395908d48a9bf4d9522bb126920ca3c39ee52966fc5f11e2f3c6ed3070beb0b9.wav",
+      "sha256": "e60f1339da0646cc9b67dc6aa9e13f5f2b296257bc4831a6d2629e75040284f6",
+      "durationMs": 832,
+      "modelText": "тау"
+    },
+    {
+      "text": "Ӟеч лу",
+      "key": "ӟеч лу",
+      "file": "4801c64ccba2c9a2a0c941ceb85c23060eb724e30718c88e81efc0dc10400053.wav",
+      "sha256": "a63654a0eec868f167e0de408d8967f0b1e5fed55f2b18b77552146b5ba64195",
+      "durationMs": 1328,
+      "modelText": "ӟеч лу"
+    },
+    {
+      "text": "Одӥг",
+      "key": "одӥг",
+      "file": "af20763cb1e708bc0014d5696f77fc3b47c9b30230798bb90fa1f16783df75d3.wav",
+      "sha256": "2eea96add53d71f7cf6595b7f47d8f5a25c36aa93ff777461e73a1b04c9809dc",
+      "durationMs": 624,
+      "modelText": "одӥг"
+    },
+    {
+      "text": "Кык",
+      "key": "кык",
+      "file": "c0126a5508a58b8be0c688a3206795f9db6652b378251e760a92a95096e970b7.wav",
+      "sha256": "4cce151d1a6eb40e301165b04cc72e79b84bed883521a9ac5b364f33578caa77",
+      "durationMs": 624,
+      "modelText": "кык"
+    },
+    {
+      "text": "Куинь",
+      "key": "куинь",
+      "file": "de13cc8bdbdcbe8fc6ae10ed04d77f5bacfa0b5143beddf25c4d574e6092a143.wav",
+      "sha256": "5ae03b3d939bc3037ed5b24e539333c4b975874ccc99c335b9b0f05edb629727",
+      "durationMs": 896,
+      "modelText": "куинь"
+    },
+    {
+      "text": "Ньыль",
+      "key": "ньыль",
+      "file": "ddd77d38e238d8e1a1e21714397fb537907c23271c6740d76fc42d07c2e91b55.wav",
+      "sha256": "c3316acaa7e5f6073e427dcde28abb3700b88bc11e5b65b2d836a3ceb1be56da",
+      "durationMs": 448,
+      "modelText": "ньыль"
+    },
+    {
+      "text": "Вить",
+      "key": "вить",
+      "file": "d4682caa400ce4bd1aa7617e158423f784c9e3daa45a48bf9dd99c711122ecea.wav",
+      "sha256": "a342e7de5b71913fa72f86c19da88c0ab563e257fc06a1c57cb8d49b001f8f6e",
+      "durationMs": 640,
+      "modelText": "вить"
+    },
+    {
+      "text": "Куать",
+      "key": "куать",
+      "file": "efcb7518ba62b81032c80612edd3b7876de6bb4149c5729e4c1feddaa43d5f03.wav",
+      "sha256": "b4da8b536b50c78fb9bb2a08a9c984bc92bc17e25f06c71adc96bd2968df59a2",
+      "durationMs": 1248,
+      "modelText": "куать"
+    },
+    {
+      "text": "Сизьым",
+      "key": "сизьым",
+      "file": "6f2015850849423ac67d6d4af434fbfe4cdd7bdcf27b6f38e64f0de32ed342e9.wav",
+      "sha256": "bdc687e848e4afd150e10329123b6559e506ad59387d06963497f744b2023586",
+      "durationMs": 1296,
+      "modelText": "сизьым"
+    },
+    {
+      "text": "Тямыс",
+      "key": "тямыс",
+      "file": "78855b6ff82e7f0c6e8008d27be20ebe041c7ddefb6c4325f41c7d85c0b739ee.wav",
+      "sha256": "3c98161e69fd804e812a1343db7cd0acee4a8371348dd080c028339b448da94e",
+      "durationMs": 1120,
+      "modelText": "тямыс"
+    },
+    {
+      "text": "Укмыс",
+      "key": "укмыс",
+      "file": "ce54c71fce25a7dd15220176fb12e8c27110c21547e9a81e0e1cb7c6c296b3fe.wav",
+      "sha256": "f986ef5292c801f504dbcb631a7a6d09dd6a05a4c98d82945d8a624d20c00917",
+      "durationMs": 1296,
+      "modelText": "укмыс"
+    },
+    {
+      "text": "Дас",
+      "key": "дас",
+      "file": "abedaf12b56fde01828c5e82225cee5c6b5b21f2e78604544633f2cfac01a5d7.wav",
+      "sha256": "e0578a1c9c2695dd852da7121c08eae599eb6b1d4791a676caccef04ca6b25b0",
+      "durationMs": 864,
+      "modelText": "дас"
+    },
+    {
+      "text": "Гондыр",
+      "key": "гондыр",
+      "file": "6402438ecb5276fb96ce604a7e1087b1990ffc265d74de11e7de3b4c391ed56b.wav",
+      "sha256": "11ce621cffc65c51c8383e798efd4ac17c025b48a2cadc245ce58f99777fea58",
+      "durationMs": 864,
+      "modelText": "гондыр"
+    },
+    {
+      "text": "Кион",
+      "key": "кион",
+      "file": "cf45879f467be25c7fd9d8f978fb28be93ee9a66cd70e1c89d51a6821f4a1426.wav",
+      "sha256": "5a322ed38f42256c5354fa3f4c7bfb1710ff983304540a7e364c637fddfd4d9d",
+      "durationMs": 704,
+      "modelText": "кион"
+    },
+    {
+      "text": "Койык",
+      "key": "койык",
+      "file": "0e73ab4b5b69f44e3c0f2cffc5e19842d5a875e6739177a615bc2a7b8335a0a5.wav",
+      "sha256": "9d849d1301522ff08ca74a90f74a6ce9abd832f943712888418687e3736ff5ec",
+      "durationMs": 1024,
+      "modelText": "койык"
+    },
+    {
+      "text": "Ӟичы",
+      "key": "ӟичы",
+      "file": "e682c580de8a0e0d0d865882256a67fe864b374b8f8419da3767e12c63b7ebd5.wav",
+      "sha256": "67fe3e9c25d29fb0d4e66213402804d23d569d2581c22b39e738f7324f88b565",
+      "durationMs": 608,
+      "modelText": "ӟичы"
+    },
+    {
+      "text": "Лудкеч",
+      "key": "лудкеч",
+      "file": "b34875382cdb6bf831330f71f1e014601c48abffde66840946ed58f9a5c47b09.wav",
+      "sha256": "d509b6c8d993830f44d185214e585730406997558b16b7071554f8b9b522f15c",
+      "durationMs": 928,
+      "modelText": "лудкеч"
+    },
+    {
+      "text": "Коньы",
+      "key": "коньы",
+      "file": "9ee744f1191d724adeb5e25084c47a4c67bdb9fe8eae414c2e4f6f0929aaf240.wav",
+      "sha256": "29a898a9a16e4b411cd6573092f3569f2cf72e1e02395fd172919b48c584dd07",
+      "durationMs": 1024,
+      "modelText": "коньы"
+    },
+    {
+      "text": "ӵушъял",
+      "key": "ӵушъял",
+      "file": "105ab3a470e5ab56515264ce3e0943cc4bb61a6dc16f37e7a8c9f67bdf30de1e.wav",
+      "sha256": "0c1aabc5e6c500231df9127f23ed5aab216b799c20233d033410bc4d9a556eb7",
+      "durationMs": 1184,
+      "modelText": "ӵушъял"
+    },
+    {
+      "text": "Кырпарсь",
+      "key": "кырпарсь",
+      "file": "a2d11b7acf8c98708cacd82d88437bd088189c3859d5358f6d32a64e4000b595.wav",
+      "sha256": "ae20643a686c842db85de67548f517e9539fe6cbc58a49a7aa52f925a21d6032",
+      "durationMs": 1056,
+      "modelText": "кырпарсь"
+    },
+    {
+      "text": "Курка",
+      "key": "курка",
+      "file": "9cc5746823f4d376bda4b4f43543a797223957540a01bb419bc6d951d73822e4.wav",
+      "sha256": "d39a29bfe5bbaeb4349d5638ac7f0397c707f81d58ee64ae2a75a546cc1ca342",
+      "durationMs": 880,
+      "modelText": "курка"
+    },
+    {
+      "text": "Скал",
+      "key": "скал",
+      "file": "ee0918310dd84c1373d4accb556292b95e83f8946264f75ee9beae3f5b544f3a.wav",
+      "sha256": "f3e5796549de74d44406227727bf7957d4873079d07ec16ccb09c95ada91e615",
+      "durationMs": 992,
+      "modelText": "скал"
+    },
+    {
+      "text": "Курег",
+      "key": "курег",
+      "file": "bc46dc486f69fbfef0cfa1490254dfff33979296df3dfdfedd7efd985e818a3d.wav",
+      "sha256": "26997ebb9c1d08ae013d6e4310f607e73af47ad52061f3fef5630896d3143ea0",
+      "durationMs": 864,
+      "modelText": "курег"
+    },
+    {
+      "text": "Вал",
+      "key": "вал",
+      "file": "a9842864b228f32bdc1ca9814c65e03a82929357fec21d3aa91fbae0ca84fed5.wav",
+      "sha256": "9687977d1abf62a0d775a857458a885860ea217f5ec227726f323bdf1236de68",
+      "durationMs": 1040,
+      "modelText": "вал"
+    },
+    {
+      "text": "Ыж",
+      "key": "ыж",
+      "file": "6742706af6a5bc357b961e588cf2cccdf12d91574ed2e784b073cbd260f45ed1.wav",
+      "sha256": "6644325b6d93aa5398e4f127c02487f12f81228c53bceb17f3adc006591db8bc",
+      "durationMs": 736,
+      "modelText": "ыж"
+    },
+    {
+      "text": "Така",
+      "key": "така",
+      "file": "59e25541a1f4bddf78a0e7c383fd13bc6414750f4d68cdba992c94bfb25bc183.wav",
+      "sha256": "b7d3035c994a9350e6eff7b804bb2b6e3f3a5b1aadf8120e152944dc4dfc8540",
+      "durationMs": 896,
+      "modelText": "така"
+    },
+    {
+      "text": "Ош",
+      "key": "ош",
+      "file": "3072335f8070d95356b8a4d403785c96a5ece6e176626f74e6f69a85c49a3519.wav",
+      "sha256": "109081abf17dfe7a2d3babac7e6d7984b787984e64531f7107d36961e1f86c74",
+      "durationMs": 880,
+      "modelText": "ош"
+    },
+    {
+      "text": "Атас",
+      "key": "атас",
+      "file": "4e3e846d7eb5dd57e5393db3fdef02c1cda78eac79e23518d90640e98300d6f8.wav",
+      "sha256": "8f7857eb0468ecb9f3572aa819de655351fba66a1233df8c964f127749bbbaa8",
+      "durationMs": 1232,
+      "modelText": "атас"
+    },
+    {
+      "text": "Парсь",
+      "key": "парсь",
+      "file": "704ed97a6d86c65240b9dc52523401abf459794ca78f5ed665f0455eb55d6b9c.wav",
+      "sha256": "6bae522f6855ae41806d5e2f0f28228f19952fec5b631e63f07b476572db2493",
+      "durationMs": 1088,
+      "modelText": "парсь"
+    },
+    {
+      "text": "Кеч",
+      "key": "кеч",
+      "file": "bf6095d46163a6687a2e9397bcf4e244bcf0515a36b0ee21cfc2b9dece0a8587.wav",
+      "sha256": "6c0f1288607806f3e11f532a057a2649e6753dc890cb6c62f9e3fa2d4f4b1c6a",
+      "durationMs": 672,
+      "modelText": "кеч"
+    },
+    {
+      "text": "Пуны",
+      "key": "пуны",
+      "file": "75a8cee147298170532cfa820e35b12641523667e5abb7f4b74953a0afd4f646.wav",
+      "sha256": "b71e7b57d41ba831ff5bbc655d4f1421c42f56e45dc59e4c2b6138f03a83f894",
+      "durationMs": 816,
+      "modelText": "пуны"
+    },
+    {
+      "text": "Нянь",
+      "key": "нянь",
+      "file": "d0d81b7ac7f19f40c41e84128f56f1e72466c7e66cd5e3b2d007a1d604a74374.wav",
+      "sha256": "88dc2813648c1642c5e930bce2aef7bb91bf233f7917899b9bbc59b32cd8630a",
+      "durationMs": 736,
+      "modelText": "нянь"
+    },
+    {
+      "text": "Йӧл",
+      "key": "йӧл",
+      "file": "1b8d7f046c85e65f8325ad23082647b152872ce2776d4177621f68166e03d8f7.wav",
+      "sha256": "38ac71cf70dbd4a2cb864e1b1051c2a749b35710e5a9cbb3534e80dabb79e067",
+      "durationMs": 896,
+      "modelText": "йӧл"
+    },
+    {
+      "text": "Ӝук",
+      "key": "ӝук",
+      "file": "f55ed3899f2748db58e7310084572db2c407f5dc00f29b5932fd988af99deb8e.wav",
+      "sha256": "ed82b3306a91bc2265d4815e7cb6f3ee7a51caaecff27d238ea5c012b1fd997a",
+      "durationMs": 848,
+      "modelText": "ӝук"
+    },
+    {
+      "text": "Пельнянь",
+      "key": "пельнянь",
+      "file": "cd9aad7c9cc36fc8ad3a746474b23cb437ac182d16cb5ed1c5b527f72b2a0525.wav",
+      "sha256": "acf8b6c8873c50b85cb8789b36bda421b2b819290a0cb48b6fded280ef510e74",
+      "durationMs": 1200,
+      "modelText": "пельнянь"
+    },
+    {
+      "text": "Шыд",
+      "key": "шыд",
+      "file": "44bbe4598b9ae229c2622471e9ee918379b391df029232b45e72c4c3cdcc2bcd.wav",
+      "sha256": "c064a4eb7e31ba3a2b6e0c5ae1f8dcca0c0dbb305fc12aac88f16b22fdccb694",
+      "durationMs": 416,
+      "modelText": "шыд"
+    },
+    {
+      "text": "Кукей",
+      "key": "кукей",
+      "file": "4911f95cced07ddeea167fa5ead8ae7ab045c9cee9f2b722d1cc0234303126bd.wav",
+      "sha256": "7f1afecdd01c8c9b5b79ae080c23fc825c039a41e093f063ff7dc5d4aa4354f8",
+      "durationMs": 816,
+      "modelText": "кукей"
+    },
+    {
+      "text": "Курегпуз",
+      "key": "курегпуз",
+      "file": "784a8859a142a21b9eedbab07638dd52b89b1fdb01ff2d6f416b626ab2b8e5aa.wav",
+      "sha256": "73ea6f5f6fda295e82fbc85a71cdbc6c4332054e9f29ea7f83b94e1f196357c9",
+      "durationMs": 1120,
+      "modelText": "курегпуз"
+    },
+    {
+      "text": "Сӥль",
+      "key": "сӥль",
+      "file": "80ca0c45df15b4a87b8d5c94a97cd30e5ab7f3a8147ef4587e12e90e29812997.wav",
+      "sha256": "2c66a34bc556e404fb6183f4e0ceb1853588ed1321cbfa8ab9ebc3a9c6735db6",
+      "durationMs": 1136,
+      "modelText": "сӥль"
+    },
+    {
+      "text": "Вӧй",
+      "key": "вӧй",
+      "file": "fa5875aec935e234786379d23189a2a08f03f53ad94cfa10a723cc61ff926c5c.wav",
+      "sha256": "c412131059199ad7fe1f471672e411c60998c8a57472c271a5491936132517a6",
+      "durationMs": 672,
+      "modelText": "вӧй"
+    },
+    {
+      "text": "Сиён",
+      "key": "сиён",
+      "file": "b0aa1c32b66f65a6fee5c86dd5bb31341b5fd8c35cd642be6afa7e1475eaddaa.wav",
+      "sha256": "e080ff4e79352cdadb4cbb1a588c3657ccca5b3f9023e3908fc356aafe7f661d",
+      "durationMs": 912,
+      "modelText": "сиён"
+    },
+    {
+      "text": "Табань",
+      "key": "табань",
+      "file": "22d69fdfd4fb9173a63e6cf48ce8cba6ad26ee6c295e8dc1a7b99dacc12655aa.wav",
+      "sha256": "ae0aafc9f03b6524cac48699df0796ba329065d758a59efe7a8102f6b16af04d",
+      "durationMs": 1232,
+      "modelText": "табань"
+    },
+    {
+      "text": "Дэрем",
+      "key": "дэрем",
+      "file": "2fe2af1938c56d7b21de984962f7823f3a3eaa2412f36c4e8fb62d5690989f0b.wav",
+      "sha256": "0fb43d9dace31818bfec40a9e9b521ae95308f6734b989cd85b511599fc61228",
+      "durationMs": 960,
+      "modelText": "дэрем"
+    },
+    {
+      "text": "Азькышет",
+      "key": "азькышет",
+      "file": "daf543e4b6f06d1d844e0d03bdffc63bba68b3381832390d46f375e7d84b5567.wav",
+      "sha256": "1e066585a186482e53a2f4d4a408f1e12204672411477ef11c14aab4b0a613e1",
+      "durationMs": 1168,
+      "modelText": "азькышет"
+    },
+    {
+      "text": "Кышет",
+      "key": "кышет",
+      "file": "251e0b9bf3c48dded34dbe4f1187a6dae2031675b70886d0f4d09add9abfa3d7.wav",
+      "sha256": "cfbde89d6ea0055d4debd2141e120fc20e52154e98965f107833ab5d71876332",
+      "durationMs": 1072,
+      "modelText": "кышет"
+    },
+    {
+      "text": "Анай",
+      "key": "анай",
+      "file": "656c040c221641311b82e9d9f0d7b886a3c9c60f29fd0bd3759b45b8866c095a.wav",
+      "sha256": "a6d410f87a4523e355a0afb9e2789ccdf588fdb0c5b1a319324f7449935cb53b",
+      "durationMs": 704,
+      "modelText": "анай"
+    },
+    {
+      "text": "Атай",
+      "key": "атай",
+      "file": "466437b92020c3688dcd259fb848b6c1c7feb247e5cc90fe3f2b796251209131.wav",
+      "sha256": "4b408ede91427c5590d02d0dcb1f4838ee6fc001a12d6ffb95e9f7a06d57b11f",
+      "durationMs": 944,
+      "modelText": "атай"
+    },
+    {
+      "text": "Агай",
+      "key": "агай",
+      "file": "1fe6dbeea6ae1cca34d740634389109a14d85e69f66ff38bf1c0be7820799c67.wav",
+      "sha256": "b9b6c0862b2a66eeaef8a6c8f782483375d6b3292d374c5a1ee8d9999028505b",
+      "durationMs": 928,
+      "modelText": "агай"
+    },
+    {
+      "text": "Апай",
+      "key": "апай",
+      "file": "8282ec9d97e13b626d810ff45b22885ee3c9be7e5f7c6596b4cd7d1ba100a4b7.wav",
+      "sha256": "26b8ff58428ee8f2d03778c0c48401bd29c73d3a183ae53c3a3faab4447d4d17",
+      "durationMs": 1152,
+      "modelText": "апай"
+    },
+    {
+      "text": "Атай-анай",
+      "key": "атай-анай",
+      "file": "e988dab392d405471ddfc2450bf6fd72118416b3c481996ddc4ccb2b82917607.wav",
+      "sha256": "dac546c04c3e98407a5fcdfc6587fd0e0bccac5048dc12695a1827b7a981d892",
+      "durationMs": 1136,
+      "modelText": "атай-анай"
+    },
+    {
+      "text": "Песянай",
+      "key": "песянай",
+      "file": "09b278ba590bd8406dc684cda6393f330e18a893d5a3f5feed3fef4ce9f6d46a.wav",
+      "sha256": "493c7c55b240198a104381aafef23844fc3b3481a64cdbc58abfda204fcf2391",
+      "durationMs": 1056,
+      "modelText": "песянай"
+    },
+    {
+      "text": "Песятай",
+      "key": "песятай",
+      "file": "c507f4d62a1fa2030c1ddd5604ecea9b3f59cff3d5dd6266aa7c888882736d3e.wav",
+      "sha256": "b80f5a12a6656e0218af69b002dcb8132172d49eea26abb843937f4df5dad409",
+      "durationMs": 1024,
+      "modelText": "песятай"
+    },
+    {
+      "text": "Кузпал",
+      "key": "кузпал",
+      "file": "4b53d775584dc3bf3f359b2aeb2038c98e858ba562e456ff50363ca631ec1576.wav",
+      "sha256": "103c4582575f6870152683c9d40b79e5cdb930d63d7ffe5394ecfc4d98348b53",
+      "durationMs": 832,
+      "modelText": "кузпал"
+    },
+    {
+      "text": "Кышно",
+      "key": "кышно",
+      "file": "f04decfbabfbbea03e5a99de72bfc5e46c43c54ff0c72c8ea05ee986c9864405.wav",
+      "sha256": "5948a48e94f1bac7f14a8c276abdb26062d696c4562abae12277ca1daea98ac3",
+      "durationMs": 976,
+      "modelText": "кышно"
+    },
+    {
+      "text": "Нылы",
+      "key": "нылы",
+      "file": "9d6556797189e74e7edb1161dbba111c085ec506f85454b8b1ae0939f6ed18af.wav",
+      "sha256": "b2efa2821e977ae47aacab115975f1d9707f4b00aa999c1bb640d90b336fe249",
+      "durationMs": 800,
+      "modelText": "нылы"
+    },
+    {
+      "text": "Пие",
+      "key": "пие",
+      "file": "f98d17da54752295bd5e17e0204fabe5d36189f58017ea6454bdb0d2be0ca371.wav",
+      "sha256": "54c7a1688dfc59411896514f8cd42e238cf89c239eb225c91afa077abd53f4ca",
+      "durationMs": 560,
+      "modelText": "пие"
+    },
+    {
+      "text": "Удмуртия",
+      "key": "удмуртия",
+      "file": "c9e011dcc9e125182881d20798496694ed7da6d2d471ff89eae9ca7dffe5e479.wav",
+      "sha256": "a4c536bed0c2a310a57af51f8fa0d7d981a3b15851d3471a71ea944fda9bc554",
+      "durationMs": 1168,
+      "modelText": "удмуртия"
+    },
+    {
+      "text": "Удмурт",
+      "key": "удмурт",
+      "file": "84e683a44c0c53b11f44ada42834f0405e254385ce71d1414ddefb63805173ff.wav",
+      "sha256": "fa1581270dc11b04e63f15a0d09bef0ec9dd68d77b508269e6afc0466625b660",
+      "durationMs": 1024,
+      "modelText": "удмурт"
+    },
+    {
+      "text": "Кар",
+      "key": "кар",
+      "file": "df59a806fa2a34f082b10f3409be739bc0974e2f551fe75e6d805d06edc678a1.wav",
+      "sha256": "374703b6c9b7fd5378b5b4322ee958c5bc41dca42bc9d068d83b5517a27c293e",
+      "durationMs": 784,
+      "modelText": "кар"
+    },
+    {
+      "text": "Гурт",
+      "key": "гурт",
+      "file": "8f1a622f6ce9a2a073d5db7df3cd30e8fe7f135bbc15bd8995d50a61d68ccc34.wav",
+      "sha256": "76f988f8e3fec03ad4fa04a191662c33b67f5dc3fc6f701d0e209cd38dcb8081",
+      "durationMs": 960,
+      "modelText": "гурт"
+    },
+    {
+      "text": "Шур",
+      "key": "шур",
+      "file": "93ac34a93db328cae1f42aed3bbeaad2960d51d50412eddc35d9206d4dd73f72.wav",
+      "sha256": "837366fdb63c5c6ac62f5420f58e69e5251bce65a433687b07007cc868c9c75f",
+      "durationMs": 528,
+      "modelText": "шур"
+    },
+    {
+      "text": "Ижкар",
+      "key": "ижкар",
+      "file": "0f00d7311d2645a7a3bd7acbb82ff895756e4f607b673d99e0f258896b51a06b.wav",
+      "sha256": "30fa91fa90b2f576911aed1589268eea3edc3a7853455f9c59404d1ab5d2ba30",
+      "durationMs": 688,
+      "modelText": "ижкар"
+    },
+    {
+      "text": "Кенеш",
+      "key": "кенеш",
+      "file": "45ae8312f01cd9f9a1af57489297750704979ba947e7d2a70d9b8653cd82a53a.wav",
+      "sha256": "eacdeb3aa3204b2fb9808aef5e1a156340b23f80f218f91073ec3dbf00115734",
+      "durationMs": 1216,
+      "modelText": "кенеш"
+    },
+    {
+      "text": "Урам",
+      "key": "урам",
+      "file": "e4b6d9fc5455a06b2b9c1c180f770cdb8828384013a20b871a6711ba1e376957.wav",
+      "sha256": "bd1f1b0af0791dd2c902a81c7b4bcb474cc49f882e6b40284a39260cf06e2bf1",
+      "durationMs": 704,
+      "modelText": "урам"
+    },
+    {
+      "text": "Театр",
+      "key": "театр",
+      "file": "489a2d6d6f1bdf1b661aa32cef5030472669045e3913399433ff55cb14e7ca8c.wav",
+      "sha256": "8c89e7ca0c42ba1f6d19f69f6ed7b240aa9df7e5abbe16eebd4991b64b72f2af",
+      "durationMs": 992,
+      "modelText": "театр"
+    },
+    {
+      "text": "Музей",
+      "key": "музей",
+      "file": "e143c07fd74064bddbe9e0887e47e825cc0c9860bbd272bd30cacf5cf58ac6b7.wav",
+      "sha256": "0803ee7ba34686aa761206ba1d7a818aa289ce7e6ac59ff134d7b11ced9795cf",
+      "durationMs": 1168,
+      "modelText": "музей"
+    },
+    {
+      "text": "Орнамент",
+      "key": "орнамент",
+      "file": "99d48cc50b7bcbf98fea59632f7a2541f128324c9bd28cf9bbfb1bdb09b211c6.wav",
+      "sha256": "b48739cf8cfed4edb27397282e5ee84aafa1dec589e9f91ef55ed60799f33ffe",
+      "durationMs": 1440,
+      "modelText": "орнамент"
+    },
+    {
+      "text": "Флаг",
+      "key": "флаг",
+      "file": "a4b57c0de7912443d0ddcc9fcfcbacbd4781395ed584155e991d5ab641e02b86.wav",
+      "sha256": "a626d60a170d8a3944d02b1ab4d0b194901f4e2411bb994cd2512a0165848828",
+      "durationMs": 976,
+      "modelText": "флаг"
+    },
+    {
+      "text": "Герб",
+      "key": "герб",
+      "file": "6f41720f138767123a98b8477298fe0bad33587ef6bfc8973513faa9f7e6b1a6.wav",
+      "sha256": "3ab5eb9238b823846e903af3d3a7a8296873cf863e892e31d49d1b8909a79f03",
+      "durationMs": 1216,
+      "modelText": "герб"
+    },
+    {
+      "text": "Сугон",
+      "key": "сугон",
+      "file": "137f13f259154bc9298dff1eeaeeb946514838a49005252bad732d5fd46923f2.wav",
+      "sha256": "3c984a35ed99005280918e4f9a346372cba7ba94f278c0186aa865173f77b6c5",
+      "durationMs": 960,
+      "modelText": "сугон"
+    },
+    {
+      "text": "Кубиста",
+      "key": "кубиста",
+      "file": "6fa13eb7bad5d5f3d7e1a8c46132f636a3eabbf991055ebf4137339e61c6744a.wav",
+      "sha256": "33ee1c4871e16bc6765ad720acb7c4a6c5dc26ba268fe6eb6398544a779a4f2a",
+      "durationMs": 1088,
+      "modelText": "кубиста"
+    },
+    {
+      "text": "Гордкушман",
+      "key": "гордкушман",
+      "file": "78ad13bc24c80579e3398845ff79b5106724ac6a31c717ce7730f63a9c3641d1.wav",
+      "sha256": "8884de5305137d3db9ab40109a9fce344de642dd70a5c9dd612eed2639d83ea6",
+      "durationMs": 1616,
+      "modelText": "гордкушман"
+    },
+    {
+      "text": "Кешыр",
+      "key": "кешыр",
+      "file": "b87dccd0fed2ddd8608ddc1776818420675ac0bbeda0e4c494d69a02d9b33eb6.wav",
+      "sha256": "8b64efb495592ce1a54e6917452d2a3ba9ae061309d6e3bd788c0c41621cfe04",
+      "durationMs": 1088,
+      "modelText": "кешыр"
+    },
+    {
+      "text": "Кияр",
+      "key": "кияр",
+      "file": "f4c5764c88d9fb88d34b13ca3f4b4504b6a4ca3b4ca9e0334156eb277bb8d972.wav",
+      "sha256": "36d957c37525a62fd6b499e0fd8c23ece9f5b078db9e1039022965f84edb9e94",
+      "durationMs": 752,
+      "modelText": "кияр"
+    },
+    {
+      "text": "Огреч",
+      "key": "огреч",
+      "file": "c308c8ede463923ee855bfa82af6d2b9be4ba0238b8eddf4e8c4ccca612a35ed.wav",
+      "sha256": "58ba379008eff7e43848a52f8c8332513ce4e71422777ecd2d75cd4033f8b104",
+      "durationMs": 1232,
+      "modelText": "огреч"
+    },
+    {
+      "text": "Тӧдьы",
+      "key": "тӧдьы",
+      "file": "fd54962b9252d6b493f81d5383fd50bca8339f1fc130a3694277ea4fdc7556ce.wav",
+      "sha256": "e1eec46c71923defcb992c1ddaa3792b967af56bc142d474269b3efbe625d095",
+      "durationMs": 816,
+      "modelText": "тӧдьы"
+    },
+    {
+      "text": "Сьӧд",
+      "key": "сьӧд",
+      "file": "4cf4db628ac0ea6eb7763f741a4f34483719528198e1a313e3a59906360c9be4.wav",
+      "sha256": "85cbd53899e661737bf8fa920e20fab020e028bddba45899e805c1172602ee94",
+      "durationMs": 1104,
+      "modelText": "сьӧд"
+    },
+    {
+      "text": "Лыз",
+      "key": "лыз",
+      "file": "465d48f0411f0ef154ff8a0386740e01381550e347e1171e6e55154da94eecb4.wav",
+      "sha256": "957a0a88694797ee07c920dfd0991559d4586e0defd9157ebf81e546ac8b88e0",
+      "durationMs": 880,
+      "modelText": "лыз"
+    },
+    {
+      "text": "ӵуж",
+      "key": "ӵуж",
+      "file": "d4cf5c92e9c3553e111da879451a1400600077aacda7686edce5b3f5e2fccb5b.wav",
+      "sha256": "c857fa09815ab8e01f35f89b4818a9370250f44e0b0c5265d1f9a1077ccf99f2",
+      "durationMs": 720,
+      "modelText": "ӵуж"
+    },
+    {
+      "text": "Вож",
+      "key": "вож",
+      "file": "8c35ba56975b7ad362e8fb550891bbd1e696ed3fe2ec9f11c44db5220e1b2dd8.wav",
+      "sha256": "593d690299181ac15a39e37e6f0861ac5e2cea95c7461543d45c4a9afacba446",
+      "durationMs": 944,
+      "modelText": "вож"
+    },
+    {
+      "text": "Льӧль",
+      "key": "льӧль",
+      "file": "f2d875a7fdd3ef0e36b4d1398f7e32538aa579208a391cf74dfc8d6a5444c0cf.wav",
+      "sha256": "c2812f0af5402d1de6dae50555126a27fd84d35a325e8a17f64f0ea83789695d",
+      "durationMs": 944,
+      "modelText": "льӧль"
+    },
+    {
+      "text": "Горд",
+      "key": "горд",
+      "file": "f1a3450720bd89dc6fddfb73cde10c2eaad3359e3936f7f75f53e569e582a427.wav",
+      "sha256": "6e2cbcbd873adf04d9544e83724009c8a209500b94e2d3b4944d470339612682",
+      "durationMs": 1136,
+      "modelText": "горд"
+    },
+    {
+      "text": "Шупу",
+      "key": "шупу",
+      "file": "f0b2e4c017233f49247f1d0ecc5eb03f33932d79476e0f12f047989feff75478.wav",
+      "sha256": "2340400647062307c6427496884ae134dc6c71e7048cf5297f8cca535df2f74a",
+      "durationMs": 1072,
+      "modelText": "шупу"
+    },
+    {
+      "text": "Ягмульыпу",
+      "key": "ягмульыпу",
+      "file": "cbe15c7ce23e5f8fa3faf3be7b5b672d19e4be7b94f55cf254b7e729661551f4.wav",
+      "sha256": "2539590c2894b300442aea89b42916a30a7f8bb32367918395539751caed6518",
+      "durationMs": 1360,
+      "modelText": "ягмульыпу"
+    },
+    {
+      "text": "Узы",
+      "key": "узы",
+      "file": "348b225467d9b5b3ae3b16fd75c8e57902acd91b5fabc30cdd3bdfc5027bb4e5.wav",
+      "sha256": "732ea553ca97cd225ce5081195c4fa9d132e144cb0f532140c554b90a5aed405",
+      "durationMs": 880,
+      "modelText": "узы"
+    },
+    {
+      "text": "Боры",
+      "key": "боры",
+      "file": "721a3d0fa19be5f977a54437d3963ab59e83c73f5f6c3fb39a1b614d09f5993d.wav",
+      "sha256": "0a12d16d4e7e0ddbdd949050313a26edd824d8aa2daf9a8b277525ff3567de79",
+      "durationMs": 672,
+      "modelText": "боры"
+    },
+    {
+      "text": "Нюрмульы",
+      "key": "нюрмульы",
+      "file": "6361514b602acbef8c56c879735a9c7c05e1dff46cdafbb874509117f289f05a.wav",
+      "sha256": "7171d323d49d1cb2c789ab6d5b370a75b5690944ad34df01507633a5a716412b",
+      "durationMs": 1232,
+      "modelText": "нюрмульы"
+    },
+    {
+      "text": "Лызмульы",
+      "key": "лызмульы",
+      "file": "2499e5fa34ac4c8618dd8450780a2190c3b1af9f929d7974f76022c3b53294c6.wav",
+      "sha256": "83bea1589ffb486967cd5451ca8a2597193533dddf54df0ffd4f563e456668b3",
+      "durationMs": 944,
+      "modelText": "лызмульы"
+    },
+    {
+      "text": "Мынам воже потэ",
+      "key": "мынам воже потэ",
+      "file": "b8ff49f2a3982a26317e8c9c45e71348decbda41b65bc81e3cfea5754e404ed1.wav",
+      "sha256": "8b0811771a98cf23ba9618f5bdc13bf0cde0d5ec141a4a9fe35197bfecf0cc10",
+      "durationMs": 1920,
+      "modelText": "мынам воже потэ"
+    },
+    {
+      "text": "Мон шумпотӥсько",
+      "key": "мон шумпотӥсько",
+      "file": "65bc8e6435519d699d2e16668c984aa4eae390920982d32c24a7250c678b7baf.wav",
+      "sha256": "783d1cb470bde38a5a9385cba1e8a43ed593a737e53dbe61eb077e1bc9fb5ac7",
+      "durationMs": 1792,
+      "modelText": "мон шумпотӥсько"
+    },
+    {
+      "text": "Мон кышкасько",
+      "key": "мон кышкасько",
+      "file": "7b5ccf5fa6014bd6ee0d1380a4b8ead4f7814c673f8b87e7b90e8f77ac0789b8.wav",
+      "sha256": "97117a4f9509f9b3c63105d3d4aad7f52274219efeb2ab01e4cceb755f64b834",
+      "durationMs": 1520,
+      "modelText": "мон кышкасько"
+    },
+    {
+      "text": "Мон тонэ яратӥсько",
+      "key": "мон тонэ яратӥсько",
+      "file": "8fc1d2da8f77890c8338b488cb221497e9ebb410c6669a5c089d8885f99a4dd1.wav",
+      "sha256": "7da15cef3255c548268413b597d320c363d9d4d96a51a89088a874c419b637fc",
+      "durationMs": 1904,
+      "modelText": "мон тонэ яратӥсько"
+    },
+    {
+      "text": "Ойдолэ тодматском!",
+      "key": "ойдолэ тодматском!",
+      "file": "4ea9fb32f07afa3c7dd6fab61b3bc2142645c59aaeeade08cfb24f6022a8a408.wav",
+      "sha256": "be6ef0fa7f18ac8cec3071f3a9c98423bb20118ee0039145536a5f433a1a7b9b",
+      "durationMs": 2160,
+      "modelText": "ойдолэ тодматском!"
+    },
+    {
+      "text": "Мынам нимы…",
+      "key": "мынам нимы…",
+      "file": "f8d45cab7f9094005fa0620e2664abf8242a10074af634c873fc15a7e7ceb6a0.wav",
+      "sha256": "41050d39efbe031b0d004dd536990690988264017b81e202da6ef10481162f13",
+      "durationMs": 1168,
+      "modelText": "мынам нимы…"
+    },
+    {
+      "text": "Мон уг валаськы",
+      "key": "мон уг валаськы",
+      "file": "ec63cbaadc15a34721c5432aac0c55cb85f906eeff25db297135686c3d4498ed.wav",
+      "sha256": "9b42cca4d58aba69e946908bd0b54d47498dea24d970f05c18312044ffffb653",
+      "durationMs": 1744,
+      "modelText": "мон уг валаськы"
+    },
+    {
+      "text": "Кыл",
+      "key": "кыл",
+      "file": "bef7737755e94feb11d60b4fed60d792aead9d50be22897e782bd4b76beefd2a.wav",
+      "sha256": "ae86faf9cff6b559e791fe298c03cbcae465b1f56697a7f4702199f92d5c6353",
+      "durationMs": 736,
+      "modelText": "кыл"
+    },
+    {
+      "text": "Книга",
+      "key": "книга",
+      "file": "695b9685757ab1a5731425e4c8e0a6768093a9785faa71270c522c2c96690619.wav",
+      "sha256": "fe6edeb7001b42728978926c9b55989c1c842e0a3c602bcdfd02da9fe18e8d3d",
+      "durationMs": 944,
+      "modelText": "книга"
+    },
+    {
+      "text": "Гожтэт",
+      "key": "гожтэт",
+      "file": "0b84ec57bdb634345157cf3506e3220ffe30e33d7e310192dc09399983634a65.wav",
+      "sha256": "78b6aca76c7ca7b6be6f82791522aad09fcb2c5af1faad588a539319abbf6097",
+      "durationMs": 1104,
+      "modelText": "гожтэт"
+    },
+    {
+      "text": "Ним",
+      "key": "ним",
+      "file": "9cc468d0744aca6be7a09d9bff087fd85c4a9d7ec618ccf6bb1c9491269a35c1.wav",
+      "sha256": "92c5b959ffbebbe67fe76a51119dff82bf77319aadfaf7b367691ecace41c468",
+      "durationMs": 560,
+      "modelText": "ним"
+    },
+    {
+      "text": "Дышетскыны",
+      "key": "дышетскыны",
+      "file": "d20ee8533f66b63fbb8bb0d22a52e5ab94012193bcb8ae7f94d6990b55fb6435.wav",
+      "sha256": "094252674dfd4cf6cb0673f091f903f8b02d12e82267de6efe5017cf87c10f7f",
+      "durationMs": 1232,
+      "modelText": "дышетскыны"
+    },
+    {
+      "text": "Гожъяны",
+      "key": "гожъяны",
+      "file": "4c322a49b6b521e963a03579b2e80a987c926170c29a168c19edea01741269f9.wav",
+      "sha256": "4ab432abebc29ea5e78c42548aa04649b15a428c53bda7639291d043b61e81cc",
+      "durationMs": 1360,
+      "modelText": "гожъяны"
+    }
+  ]
+}

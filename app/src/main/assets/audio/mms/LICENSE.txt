@@ -1,0 +1,4 @@
+Meta Platforms, Inc. MMS-TTS Udmurt (facebook/mms-tts-udm)
+Model licensed CC BY-NC 4.0: https://creativecommons.org/licenses/by-nc/4.0/
+Model: https://huggingface.co/facebook/mms-tts-udm
+Generated WAV for noncommercial evaluation.

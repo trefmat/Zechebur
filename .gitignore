@@ -12,6 +12,7 @@ captures/
 *.aab
 *.hprof
 /design/
+
 /release-signing/
 /.codex/
 *.idsig

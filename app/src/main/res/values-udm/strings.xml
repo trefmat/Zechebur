@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Удмуртский интерфейс -->
+    <string name="app_name">Ӟеч-а бур-а удмурт кыл?</string>
+
+    <!-- Навигация -->
+    <string name="menu_learning">Дышетскон</string>
+    <string name="menu_games">Шудонъёс</string>
+    <string name="menu_profile">Профиль</string>
+    <string name="menu_settings">Тупатонъёс</string>
+    <string name="back">Бӧрлань</string>
+    <string name="next">Азьлань</string>
+    <string name="done">Дась</string>
+    <string name="cancel">Чараны</string>
+    <string name="retry">Нош ик!</string>
+    <string name="close">Куньыны</string>
+    <string name="loading">Возьматы…</string>
+
+    <!-- Сплэш и онбординг -->
+    <string name="splash_tagline">Ӟечбур, удмурт кыл!</string>
+    <string name="onboarding_title_1">Удмурт кыллы дышетскы</string>
+    <string name="onboarding_text_1">Суредъёсты учкы, кылъёсты кылзы но тодматскы.</string>
+    <string name="onboarding_title_2">Шудонъёс</string>
+    <string name="onboarding_text_2">Куать шудон вань. Паръёсты шедьты, кылэз люка!</string>
+    <string name="onboarding_title_3">Интернет кулэ ӧвӧл</string>
+    <string name="onboarding_text_3">Котькуд нунал выль кылэз тод. Шуды но кизилиос басьты!</string>
+    <string name="skip">Келятӥськы</string>
+    <string name="start">Кутскы!</string>
+    <string name="onboarding_streak">5 нунал ӵош</string>
+    <string name="auth_tab_login">Пырон</string>
+    <string name="auth_tab_register">Аккаунт кылдытон</string>
+
+    <!-- Вход -->
+    <string name="auth_title">Пырон</string>
+    <string name="auth_subtitle">Приложение тонлэсь тодэмдэ возёз.</string>
+    <string name="auth_email">Электрон почта</string>
+    <string name="auth_password">Пароль</string>
+    <string name="auth_name">Тонэ кызьы шуо?</string>
+    <string name="auth_login">Пыроно</string>
+    <string name="auth_register">Аккаунт кылдытоно</string>
+    <string name="auth_guest">Аккаунттэк шудыны</string>
+    <string name="auth_forgot">Парольдэ вунэтӥд-а?</string>
+    <string name="auth_forgot_cloud">Синхронизация ужаське ке, паролез воштон ссылка почтае вуоз.</string>
+    <string name="auth_forgot_local">Синхронизация ужаны кутскоз ке, паролез воштыны луоз.</string>
+    <string name="auth_switch_to_register">Аккаунт ӧвӧл-а? Аккаунт кылдытоно.</string>
+    <string name="auth_switch_to_login">Аккаунт вань-а? Пыроно.</string>
+    <string name="auth_error_email">Почта адресэдэ гожъя: name@mail.ru.</string>
+    <string name="auth_error_password">Паролын 6 пуслэсь ӧжытгес медаз луы.</string>
+    <string name="auth_error_name">Нимдэ гожъя.</string>
+    <string name="auth_cloud_mode">Supabase синхронизация ужаське</string>
+    <string name="auth_local_mode">Аккаунт та устройствотоын возиське</string>
+
+    <!-- Главное меню -->
+    <string name="menu_greeting">Ӟечбур, %1$s!</string>
+    <string name="menu_explore">Кытчы мыномы?</string>
+    <string name="menu_sub">Туннэ кытчы мыномы?</string>
+    <string name="menu_select">Мар каромы?</string>
+    <string name="menu_tiles_games">6 шудон</string>
+    <string name="menu_tiles_learning">13 тема</string>
+    <string name="menu_tiles_profile">Медальёс</string>
+    <string name="word_of_day">Нуналлэн кылэз</string>
+    <string name="widget_word_of_day">Нуналлэн кылэз но серия</string>
+    <string name="streak_days">нунал ӵош</string>
+
+    <!-- Обучение -->
+    <string name="topics_title">Темаос</string>
+    <string name="topics_count">%1$d тема · %2$d кыл</string>
+    <string name="topic_continue">Азьлань мынӥськы</string>
+    <string name="word_no">Кыл № %1$d</string>
+    <string name="previous_word">Азьло кыл</string>
+    <string name="topic_progress">Тодэм: %1$d / %2$d</string>
+    <string name="know">Тодӥсько!</string>
+    <string name="not_known">Уг тодӥськы</string>
+    <string name="repeat">Нош ик</string>
+    <string name="cards_hint">Карточкаез бурпала яке паллян пала выжыты.</string>
+    <string name="topic_complete">Умой! Темаез тодӥд!</string>
+    <string name="word_translation">Берыктон</string>
+    <string name="example_label">Возьматон</string>
+    <string name="pronunciation">Кылзыны</string>
+
+    <!-- Игры -->
+    <string name="games_title">Шудонъёс</string>
+    <string name="games_hint">Куать шудон. Шуды но кизилиос басьты!</string>
+    <string name="game_choice">Берыктонэз быръе</string>
+    <string name="game_choice_sub">Шонер берыктонэз быръе</string>
+    <string name="game_odd">Мултэс кылэз шедьты</string>
+    <string name="game_odd_sub">Кудӥз кыл та теме уг пыр?</string>
+    <string name="game_sorting">Люкетъёсъя люкы</string>
+    <string name="game_sorting_sub">Кылъёсты люкетъёсъя люкы</string>
+    <string name="game_memory">Парзэ шедьты</string>
+    <string name="game_memory_sub">Кылэз но суредзэ шедьты</string>
+    <string name="game_builder">Кылэз люка</string>
+    <string name="game_builder_sub">Гожпусъёсысь кылэз люка</string>
+    <string name="game_truefalse">Шонер-а?</string>
+    <string name="game_tf_sub">Кыл суредлы тупа-а?</string>
+    <string name="round_label">Раунд %1$d / %2$d</string>
+    <string name="correct_answer">Умой!</string>
+    <string name="almost_answer">Нош ик тыршы!</string>
+    <string name="how_translate">Кызьы берыктоно?</string>
+    <string name="check_word">Эскероно</string>
+    <string name="memory_pairs">Паръёс: %1$d / %2$d</string>
+    <string name="game_finished">Шудон быдӥз!</string>
+    <string name="result_mood_3">Ваньмыз шонер!</string>
+    <string name="result_mood_2">Туж умой!</string>
+    <string name="result_mood_1">Умой, азьлань мыномы!</string>
+    <string name="result_mood_0">Нош ик тыршы!</string>
+    <string name="result_score">балл</string>
+    <string name="result_words">кыл</string>
+    <string name="result_stars">кизили</string>
+    <string name="you_learned_words">+ %1$d кыл</string>
+    <string name="your_score">Тонлэн баллъёсыд: %1$d</string>
+    <string name="stars_award">Кизилиос: %1$d</string>
+    <string name="play_again">Нош ик шудыны</string>
+    <string name="to_menu">Менюе</string>
+    <string name="sort_drag_hint">Кылэз быръе, собере люкетэз быръе.</string>
+    <string name="sort_animals">Пемӧсъёс</string>
+    <string name="sort_plants">Будосъёс</string>
+    <string name="sort_edible">Сиыны луэ</string>
+    <string name="sort_inedible">Сиыны уг луы</string>
+    <string name="memory_hint">Кыллы тупась суредэз шедьты.</string>
+    <string name="builder_hint">Гожпусъёсты радъя пусъялэ.</string>
+    <string name="true_label">Шонер</string>
+    <string name="false_label">Шонер ӧвӧл</string>
+    <string name="category_label">Люкет</string>
+
+    <!-- Статистика и отчёт -->
+    <string name="stats_title">Статистика</string>
+    <string name="stats_subtitle">Сизьым нуналэсь тодэмъёс</string>
+    <string name="stats_learned_fmt">%1$d кыл</string>
+    <string name="stats_learned_of">Ваньмыз %1$d кыл</string>
+    <string name="stats_cap_games">шудон</string>
+    <string name="stats_cap_accuracy">шонер</string>
+    <string name="stats_cap_days">нунал</string>
+    <string name="stats_cap_words">кыл</string>
+    <string name="activity_7">7 нунал</string>
+    <string name="words_learned">Тодэм кылъёс</string>
+    <string name="total_words">Вань кылъёс</string>
+    <string name="games_played">Шудэм шудонъёс</string>
+    <string name="accuracy">Шонер веранъёс</string>
+    <string name="current_streak">Али кыӵе серия</string>
+    <string name="best_streak">Мед бадӟым серия</string>
+    <string name="mistake_words">Ӵем ышъем кылъёс</string>
+    <string name="activity_week">7 нуналъя тодэтъёс</string>
+    <string name="total_time">Шудон дыр</string>
+    <string name="no_mistakes">Ышемъёс ӧжыт. Туж умой!</string>
+    <string name="report_title">Анай-атайёслы отчёт</string>
+    <string name="report_intro">Сизьым нуналэсь тодэтъёс</string>
+    <string name="report_weak_topics">Нош ик дышетоно темаос</string>
+    <string name="report_share">Отчётэз ыстыны</string>
+
+    <!-- Профиль -->
+    <string name="profile_title">Профиль</string>
+    <string name="profile_stat_games">шудон</string>
+    <string name="logout_account">Аккаунтысь потоно</string>
+    <string name="profile_name">Ним</string>
+    <string name="profile_avatar">Аватар</string>
+    <string name="change_password">Паролез воштоно</string>
+    <string name="old_password">Вуж пароль</string>
+    <string name="new_password">Выль пароль</string>
+    <string name="save">Возёно</string>
+    <string name="logout">Потоно</string>
+    <string name="delete_account">Аккаунтэз быртоно</string>
+    <string name="delete_confirm">Аккаунтэз быртыны-а? Тодэмъёсыд та устройствоын кылёзы.</string>
+    <string name="about_udmurt">Удмурт кыл сярысь</string>
+    <string name="facts_title">Тунсыко тодэтъёс</string>
+    <string name="fact_1">Удмурт кыл — финн-угор кылъёслэн пермь люкетъязы.</string>
+    <string name="fact_2">2020-тӥ арлыко лыдъянъя Россиын 256 сюрс пала адями удмурт кылэз тодэ.</string>
+    <string name="fact_3">Удмурт алфавитын 38 гожпус. Ӝ, Ӟ, Ӥ, Ӧ но Ӵ — удмурт кыллэн ас гожпусъёсыз.</string>
+    <string name="fact_4">«Ӟечбур!» — «Здравствуй!», «Тау!» — «Спасибо!».</string>
+    <string name="fact_5">Ижкар – Удмуртилэн шоркарез.</string>
+    <string name="fact_6">Удмурт но ӟуч кылъёс – Удмуртиысь кун кылъёс.</string>
+    <string name="profile_error_old">Вуж паролез гожъя.</string>
+    <string name="achievements_title">Медальёс</string>
+    <string name="no_achievements">Медаль басьтон понна шудыны кутскы!</string>
+    <string name="ach_first_word">Нырысетӥ кыл</string>
+    <string name="ach_streak_3">3 нунал ӵош</string>
+    <string name="ach_streak_7">7 нунал ӵош</string>
+    <string name="ach_topics_done">Вань темаос тодэмын</string>
+    <string name="ach_games_10">10 шудон шудэмын</string>
+    <string name="guest_label">Куно</string>
+    <string name="cloud_badge">Синхронизация</string>
+    <string name="local_badge">Устройствоын</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">Тупатонъёс</string>
+    <string name="setting_sound">Куара</string>
+    <string name="setting_volume">Куаралэн кужымез</string>
+    <string name="setting_word_notify">«Нуналлэн кылэз» ивор</string>
+    <string name="setting_word_notify_time">Ивор сётон дыр</string>
+    <string name="setting_geolocation">Геолокация</string>
+    <string name="setting_geolocation_hint">Интые ладсясь ӟечбуръяськон понна.</string>
+    <string name="geo_dialog_title">Геолокация</string>
+    <string name="geo_dialog_text">Тонлэсь интыдэ тодӥськом ӟечбуръяськонэз быръён понна. Геолокациятэк но приложение ужаське.</string>
+    <string name="allow">Лэзёно</string>
+    <string name="geo_denied">Геолокация лэзёмын ӧвӧл. Приложение ужаське.</string>
+    <string name="setting_language">Кыл</string>
+    <string name="setting_theme">Тусбуёл</string>
+    <string name="theme_system">Авто</string>
+    <string name="theme_light">Югыт</string>
+    <string name="theme_dark">Сьӧд</string>
+    <string name="setting_about">Приложение сярысь</string>
+    <string name="setting_version">Версия %1$s</string>
+    <string name="notifications_permission_rationale">«Нуналлэн кылэз» ивор басьтон понна Android тупатонъёсын иворъёсты лэзёно.</string>
+    <string name="sync_section">Синхронизация</string>
+    <string name="sync_local">Тонлэн тодэмъёсыд та устройствоын возисько.</string>
+    <string name="sync_cloud">Тонлэн тодэмъёсыд аккаунтын возисько.</string>
+
+    <!-- Слово дня -->
+    <string name="wod_unknown">Та кылэз на уг тодӥськы</string>
+
+    <string name="memory_moves">Выронъёс: %1$d</string>
+    <string name="memory_card">Куньӥськем карточка %1$d</string>
+    <string name="profile_stat_words">кыл</string>
+    <string name="profile_stat_days">нунал</string>
+    <string name="wod_listen">Кылзыны</string>
+    <string name="wod_study_topic">Темаез дышетыны</string>
+    <string name="wod_related">Та темаысь мукет кылъёс</string>
+    <string name="wod_every_day">Котькуд нунал выль кыл</string>
+
+    <!-- Уведомления -->
+    <string name="notifications_channel">Нуналлэн кылэз</string>
+    <string name="notification_word_title">Нуналлэн кылэз — выль кылэз тод!</string>
+    <string name="setting_speech_model">Куара модель</string>
+    <string name="speech_model_original">Валась куара · MIT</string>
+    <string name="speech_model_stress">Ударениен · MIT</string>
+    <string name="speech_model_legacy">Азьпалан модель · NC</string>
+    <string name="speech_model_mms">Мукет куара · CC BY-NC 4.0</string>
+    <string name="speech_model_preview">%1$s кылзыны</string>
+</resources>
