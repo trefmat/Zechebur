@@ -52,7 +52,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -61,7 +61,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import androidx.core.os.ConfigurationCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.udmurtlang.learn.BuildConfig
@@ -80,7 +79,6 @@ import org.udmurtlang.learn.domain.model.ThemeMode
 import org.udmurtlang.learn.domain.model.UiLanguage
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -412,7 +410,7 @@ private fun SpeechModelSetting(
 private fun WordOfDayTimeSetting(time: LocalTime, onTimeSelected: (LocalTime) -> Unit) {
     val context = LocalContext.current
     val dark = LocalBrand.current.isDark
-    val locale = ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: Locale.getDefault()
+    val locale = LocalLocale.current.platformLocale
     val use24HourTime = DateFormat.is24HourFormat(context)
     val formatter = remember(locale, use24HourTime) {
         DateTimeFormatter.ofPattern(if (use24HourTime) "H:mm" else "h:mm a", locale)

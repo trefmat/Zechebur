@@ -137,8 +137,13 @@ fun MemoryScreen(
                                 ) {
                                     if (matched) {
                                         val pair = pairs.getValue(card.wordId)
+                                        val picture = pair.first { it.isEmoji }
                                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            VocabularyPicture(card.wordId, Modifier.size(if (short) 34.dp else 48.dp))
+                                            VocabularyPicture(
+                                                wordId = card.wordId,
+                                                modifier = Modifier.size(if (short) 34.dp else 48.dp),
+                                                fallback = picture.text,
+                                            )
                                             Text(
                                                 pair.first { !it.isEmoji }.text,
                                                 style = MaterialTheme.typography.labelMedium,
@@ -147,7 +152,12 @@ fun MemoryScreen(
                                         }
                                     } else if (faceUp) {
                                         if (card.isEmoji) {
-                                            VocabularyPicture(card.wordId, Modifier.size(if (short) 50.dp else 76.dp))
+                                            VocabularyPicture(
+                                                wordId = card.wordId,
+                                                modifier = Modifier.size(if (short) 50.dp else 76.dp),
+                                                fallback = card.text,
+                                                contentDescription = card.pictureDescription,
+                                            )
                                         } else {
                                             Text(
                                                 text = card.text,

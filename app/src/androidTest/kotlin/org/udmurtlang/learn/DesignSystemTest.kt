@@ -1,7 +1,11 @@
 package org.udmurtlang.learn
 
+import android.graphics.BitmapFactory
+import android.graphics.Color
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
@@ -10,6 +14,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
+import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -19,7 +25,9 @@ import org.udmurtlang.learn.core.designsystem.ZecheburTheme
 import org.udmurtlang.learn.core.designsystem.components.ChoiceTile
 import org.udmurtlang.learn.core.designsystem.components.GameButton
 import org.udmurtlang.learn.core.designsystem.components.TileState
+import org.udmurtlang.learn.core.designsystem.components.VocabularyPicture
 import org.udmurtlang.learn.core.designsystem.components.WordCard
+import org.udmurtlang.learn.core.designsystem.components.withTransparentBackground
 import org.udmurtlang.learn.domain.model.Word
 
 class DesignSystemTest {
@@ -80,7 +88,7 @@ class DesignSystemTest {
             }
         }
         compose.onNodeWithText("Ӟечбур").assertIsDisplayed()
-        compose.onNodeWithText("(Перевод)").assertIsDisplayed()
+        compose.onNodeWithText("Перевод").assertIsDisplayed()
         compose.onNodeWithText("здравствуй").assertIsDisplayed()
         compose.onNodeWithText("(ҷечбур)").assertIsDisplayed()
         compose.onNodeWithContentDescription("Прослушать").performClick()
@@ -103,6 +111,38 @@ class DesignSystemTest {
         }
         compose.onNodeWithText("Тау").assertIsDisplayed()
         compose.onNodeWithContentDescription("Прослушать").assertDoesNotExist()
+    }
+
+    @Test
+    fun numberPicturesDisplayOnSmallAndLargeDarkTiles() {
+        compose.setContent {
+            ZecheburTheme(darkTheme = true) {
+                Column {
+                    VocabularyPicture("numbers_16", Modifier.size(26.dp))
+                    VocabularyPicture("numbers_7", Modifier.size(144.dp))
+                    VocabularyPicture("numbers", Modifier.size(38.dp))
+                }
+            }
+        }
+        compose.onNodeWithText("10").assertIsDisplayed()
+        compose.onNodeWithText("1").assertIsDisplayed()
+        compose.onNodeWithText("1–10").assertIsDisplayed()
+    }
+
+    @Test
+    fun transparentArtworkKeepsWhiteSwatchAndFlagStripe() {
+        val resources = InstrumentationRegistry.getInstrumentation().targetContext.resources
+        val swatch = BitmapFactory.decodeResource(resources, R.drawable.picture_colors_78)
+            .withTransparentBackground()
+        val flag = BitmapFactory.decodeResource(resources, R.drawable.picture_udmurt_71)
+            .withTransparentBackground(preserveRectangle = true)
+
+        assertEquals(0, Color.alpha(swatch.getPixel(0, 0)))
+        assertTrue(Color.red(swatch.getPixel(128, 128)) > 240)
+        assertEquals(255, Color.alpha(swatch.getPixel(128, 128)))
+        assertEquals(0, Color.alpha(flag.getPixel(0, 0)))
+        assertTrue(Color.green(flag.getPixel(128, 78)) > 230)
+        assertEquals(255, Color.alpha(flag.getPixel(128, 78)))
     }
 
     @Test

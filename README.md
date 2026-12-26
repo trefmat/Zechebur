@@ -14,7 +14,7 @@ Kotlin 2.3 · Jetpack Compose + Material 3 · Clean Architecture + MVI (State �
 ./gradlew testDebugUnitTest      # unit-тесты (36)
 ./gradlew assembleDebugAndroidTest   # компиляция Compose UI-тестов
 ./gradlew connectedDebugAndroidTest  # Compose UI-тесты (нужен эмулятор/устройство)
-./gradlew assembleRelease        # релиз (minify + shrink)
+./gradlew assembleRelease        # APK релиза: releases/app-release.apk (minify + shrink, без подписи)
 ```
 
 Секреты Supabase не нужны: сборка падает без них не будет — значения по умолчанию пустые.

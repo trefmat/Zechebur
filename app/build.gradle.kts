@@ -1,3 +1,4 @@
+import com.android.build.api.artifact.SingleArtifact
 import java.util.Properties
 
 plugins {
@@ -79,6 +80,18 @@ android {
             excludes += "/META-INF/INDEX.LIST"
             excludes += "/META-INF/DEPENDENCIES"
         }
+    }
+}
+
+androidComponents.onVariants(androidComponents.selector().withName("release")) { variant ->
+    val export = tasks.register<Copy>("exportReleaseApk") {
+        from(variant.artifacts.get(SingleArtifact.APK))
+        include("*.apk")
+        rename("app-release-unsigned\\.apk", "app-release.apk")
+        into(rootProject.layout.projectDirectory.dir("releases"))
+    }
+    tasks.matching { it.name == "assembleRelease" }.configureEach {
+        dependsOn(export)
     }
 }
 

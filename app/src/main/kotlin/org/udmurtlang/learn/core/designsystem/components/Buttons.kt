@@ -183,12 +183,12 @@ fun ChoiceTile(
     val scheme = MaterialTheme.colorScheme
     val background = when (state) {
         TileState.NEUTRAL -> if (leadingAligned) studyCardColor() else scheme.surface
-        TileState.CORRECT -> scheme.secondary
+        TileState.CORRECT -> scheme.secondaryContainer
         TileState.WRONG -> if (LocalBrand.current.isDark) scheme.surfaceVariant else scheme.surface
     }
     val content = when (state) {
         TileState.NEUTRAL -> scheme.onSurface
-        TileState.CORRECT -> Color.White
+        TileState.CORRECT -> scheme.onSecondaryContainer
         TileState.WRONG -> scheme.error
     }
     Surface(

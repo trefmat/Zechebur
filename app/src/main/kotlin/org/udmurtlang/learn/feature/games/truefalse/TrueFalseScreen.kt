@@ -88,7 +88,12 @@ fun TrueFalseScreen(
                         color = onVividMuted(),
                         textAlign = TextAlign.Center,
                     )
-                    VocabularyPicture(round.pictureWordId, Modifier.size(if (short) 100.dp else 144.dp))
+                    VocabularyPicture(
+                        wordId = round.pictureWordId,
+                        modifier = Modifier.size(if (short) 100.dp else 144.dp),
+                        fallback = round.emoji,
+                        contentDescription = round.pictureDescription,
+                    )
                     Text(
                         text = round.udm,
                         style = MaterialTheme.typography.displaySmall,

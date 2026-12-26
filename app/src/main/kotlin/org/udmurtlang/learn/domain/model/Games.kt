@@ -63,6 +63,7 @@ sealed interface GameRound {
         val emoji: String,
         val isTrue: Boolean,
         val pictureWordId: String = wordId,
+        val pictureDescription: String? = null,
     ) : GameRound
 }
 
@@ -77,4 +78,5 @@ data class MemorySide(
     val wordId: String,
     val text: String,
     val isEmoji: Boolean,
+    val pictureDescription: String? = null,
 )

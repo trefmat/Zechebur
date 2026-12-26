@@ -1,19 +1,35 @@
 package org.udmurtlang.learn.core.designsystem.components
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.udmurtlang.learn.R
+import org.udmurtlang.learn.core.designsystem.LocalBrand
 
 /** Pictures are keyed by stable dictionary IDs, including words with identical emoji. */
 object VocabularyPictures {
@@ -82,16 +98,6 @@ object VocabularyPictures {
         "greetings_4" -> R.drawable.picture_greetings_4
         "greetings_5" -> R.drawable.picture_greetings_5
         "greetings_6" -> R.drawable.picture_greetings_6
-        "numbers_10" -> R.drawable.picture_numbers_10
-        "numbers_11" -> R.drawable.picture_numbers_11
-        "numbers_12" -> R.drawable.picture_numbers_12
-        "numbers_13" -> R.drawable.picture_numbers_13
-        "numbers_14" -> R.drawable.picture_numbers_14
-        "numbers_15" -> R.drawable.picture_numbers_15
-        "numbers_16" -> R.drawable.picture_numbers_16
-        "numbers_7" -> R.drawable.picture_numbers_7
-        "numbers_8" -> R.drawable.picture_numbers_8
-        "numbers_9" -> R.drawable.picture_numbers_9
         "phrases_91" -> R.drawable.picture_phrases_91
         "phrases_92" -> R.drawable.picture_phrases_92
         "phrases_93" -> R.drawable.picture_phrases_93
@@ -135,7 +141,7 @@ object VocabularyPictures {
 
     fun topicWordId(topicId: String): String = when (topicId) {
         "greetings" -> "greetings_0"
-        "numbers" -> "numbers_9"
+        "numbers" -> "numbers"
         "animals_wild" -> "topic_animals_wild"
         "animals_home" -> "topic_animals_home"
         "food" -> "food_36"
@@ -149,6 +155,20 @@ object VocabularyPictures {
         "school" -> "topic_school"
         else -> topicId
     }
+
+    internal fun number(id: String): Int? = when (id) {
+        "numbers_7" -> 1
+        "numbers_8" -> 2
+        "numbers_9" -> 3
+        "numbers_10" -> 4
+        "numbers_11" -> 5
+        "numbers_12" -> 6
+        "numbers_13" -> 7
+        "numbers_14" -> 8
+        "numbers_15" -> 9
+        "numbers_16" -> 10
+        else -> null
+    }
 }
 
 @Composable
@@ -158,18 +178,82 @@ fun VocabularyPicture(
     fallback: String = "",
     contentDescription: String? = null,
 ) {
+    val number = VocabularyPictures.number(wordId)
     val resource = VocabularyPictures.resource(wordId)
-    if (resource != 0) {
-        Image(
+    when {
+        number != null -> NumberPicture(number.toString(), number, modifier, contentDescription)
+        wordId == "numbers" -> NumberPicture("1–10", null, modifier, contentDescription)
+        wordId == "colors_79" && LocalBrand.current.isDark -> OutlinedBlackSwatch(modifier, contentDescription)
+        resource != 0 && LocalBrand.current.isDark -> TransparentVocabularyArtwork(resource, modifier, contentDescription)
+        resource != 0 -> Image(
             painter = painterResource(resource),
             contentDescription = contentDescription,
             contentScale = ContentScale.Fit,
             modifier = modifier.clip(RoundedCornerShape(8.dp)),
         )
-    } else {
-        // A text fallback keeps unknown content usable if the dictionary is extended.
-        Box(modifier, contentAlignment = Alignment.Center) {
+        else -> Box(modifier, contentAlignment = Alignment.Center) {
             Text(fallback, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+        }
+    }
+}
+
+@Composable
+private fun OutlinedBlackSwatch(modifier: Modifier, description: String?) {
+    Box(modifier, contentAlignment = Alignment.Center) {
+        val shape = RoundedCornerShape(percent = 20)
+        Spacer(
+            Modifier
+                .fillMaxSize(0.77f)
+                .background(Color(0xFF151515), shape)
+                .border(1.dp, MaterialTheme.colorScheme.onSurfaceVariant, shape)
+                .semantics { if (description != null) contentDescription = description },
+        )
+    }
+}
+
+@Composable
+private fun NumberPicture(label: String, number: Int?, modifier: Modifier, description: String?) {
+    val colors = MaterialTheme.colorScheme
+    val semantics = if (description == null) Modifier else Modifier.clearAndSetSemantics {
+        contentDescription = description
+    }
+    BoxWithConstraints(
+        modifier = modifier
+            .then(semantics)
+            .background(colors.secondaryContainer, RoundedCornerShape(percent = 24)),
+        contentAlignment = Alignment.Center,
+    ) {
+        val side = minOf(maxWidth, maxHeight)
+        val dots = number?.takeIf { side >= 62.dp }
+        val fontSize = with(LocalDensity.current) {
+            (side * if (number == null) 0.32f else 0.58f).toSp()
+        }
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = label,
+                color = colors.onSecondaryContainer,
+                style = MaterialTheme.typography.displaySmall,
+                fontSize = fontSize,
+                lineHeight = fontSize,
+                maxLines = 1,
+                softWrap = false,
+            )
+            if (dots != null) {
+                val dotSize = side * 0.045f
+                Spacer(Modifier.size(dotSize))
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(dotSize * 0.6f),
+                ) {
+                    repeat((dots + 4) / 5) { row ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(dotSize * 0.6f)) {
+                            repeat(minOf(5, dots - row * 5)) {
+                                Spacer(Modifier.size(dotSize).background(colors.onSecondaryContainer, CircleShape))
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

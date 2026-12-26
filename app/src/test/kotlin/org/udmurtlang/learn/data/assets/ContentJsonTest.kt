@@ -54,15 +54,29 @@ class ContentJsonTest {
     }
 
     @Test
-    fun `every vocabulary word has a distinct bundled picture`() {
+    fun `every vocabulary word and topic has an illustration`() {
+        val content = loadDto()
         val directory = File("src/main/res/drawable-nodpi")
-        for (word in loadDto().toWords()) {
+        val words = content.toWords()
+        for (word in words.filterNot { it.topicId == "numbers" }) {
             val picture = directory.resolve("picture_${word.id}.webp")
             assertTrue(picture.isFile && picture.length() > 0, "Missing picture for ${word.id}")
             assertTrue(VocabularyPictures.resource(word.id) != 0, "Unmapped picture for ${word.id}")
         }
-        for (topic in loadDto().toTopics()) {
-            assertTrue(VocabularyPictures.resource(VocabularyPictures.topicWordId(topic.id)) != 0)
+        val numberNames = listOf("один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять")
+        val numberWords = words.filter { it.topicId == "numbers" }
+        assertEquals(numberNames.size, numberWords.size)
+        for ((index, name) in numberNames.withIndex()) {
+            val word = numberWords.single { it.ru == name }
+            assertEquals(index + 1, VocabularyPictures.number(word.id), "Wrong number for ${word.id}")
+        }
+        for (topic in content.toTopics()) {
+            val pictureId = VocabularyPictures.topicWordId(topic.id)
+            if (topic.id == "numbers") {
+                assertEquals("numbers", pictureId)
+            } else {
+                assertTrue(VocabularyPictures.resource(pictureId) != 0, "Unmapped picture for ${topic.id}")
+            }
         }
     }
 

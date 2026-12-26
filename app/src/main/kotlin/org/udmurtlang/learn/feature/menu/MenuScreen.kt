@@ -41,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -82,7 +83,6 @@ import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
-import java.util.Locale
 
 @Composable
 fun MenuScreen(
@@ -488,9 +488,10 @@ private fun CalendarMonthGrid(
 ) {
     val month = remember { YearMonth.now() }
     val today = remember { LocalDate.now() }
-    val monthTitle = remember(month) {
-        month.format(DateTimeFormatter.ofPattern("LLLL yyyy", Locale.getDefault()))
-            .replaceFirstChar { it.uppercase(Locale.getDefault()) }
+    val locale = LocalLocale.current.platformLocale
+    val monthTitle = remember(month, locale) {
+        month.format(DateTimeFormatter.ofPattern("LLLL yyyy", locale))
+            .replaceFirstChar { it.uppercase(locale) }
     }
     val activeDays = monthActivity
         .filter { it.gamesPlayed > 0 || it.wordsLearned > 0 }
@@ -520,7 +521,7 @@ private fun CalendarMonthGrid(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = DayOfWeek.of(isoDay).getDisplayName(TextStyle.SHORT, Locale.getDefault()),
+                    text = DayOfWeek.of(isoDay).getDisplayName(TextStyle.SHORT, locale),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

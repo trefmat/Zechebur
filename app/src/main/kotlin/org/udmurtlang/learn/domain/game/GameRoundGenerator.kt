@@ -105,7 +105,8 @@ class GameRoundGenerator(private val random: Random) {
         val chosen = words.shuffled(random).distinctBy(Word::pictureMeaningKey).take(pairCount)
         if (chosen.size < pairCount) return null
         val left = chosen.map { MemorySide(it.id, it.udm, isEmoji = false) }.shuffled(random)
-        val right = chosen.map { MemorySide(it.id, it.emoji, isEmoji = true) }.shuffled(random)
+        val right = chosen.map { MemorySide(it.id, it.emoji, isEmoji = true, pictureDescription = it.ru) }
+            .shuffled(random)
         return GameRound.MemoryCard(wordId = chosen.first().id, left = left, right = right)
     }
 
@@ -130,10 +131,12 @@ class GameRoundGenerator(private val random: Random) {
                     it.pictureMeaningKey() != word.pictureMeaningKey() && !it.udm.equals(word.udm, ignoreCase = true)
             }.randomOrNull(random)
         } else null
+        val picturedWord = distractor ?: word
         return GameRound.TrueFalse(
-            word.id, word.udm, distractor?.emoji ?: word.emoji,
+            word.id, word.udm, picturedWord.emoji,
             isTrue = distractor == null,
-            pictureWordId = distractor?.id ?: word.id,
+            pictureWordId = picturedWord.id,
+            pictureDescription = picturedWord.ru,
         )
     }
 
