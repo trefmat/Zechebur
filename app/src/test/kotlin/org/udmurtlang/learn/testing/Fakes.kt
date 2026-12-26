@@ -3,6 +3,7 @@ package org.udmurtlang.learn.testing
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import org.udmurtlang.learn.core.common.TimeProvider
 import org.udmurtlang.learn.core.media.FeedbackPort
 import org.udmurtlang.learn.domain.model.AppSettings
@@ -23,6 +24,7 @@ import org.udmurtlang.learn.domain.repository.ContentRepository
 import org.udmurtlang.learn.domain.repository.GameRepository
 import org.udmurtlang.learn.domain.repository.ProgressRepository
 import org.udmurtlang.learn.domain.repository.SettingsRepository
+import java.time.YearMonth
 
 class FakeTimeProvider(private var now: Long = 1_000L) : TimeProvider {
     override fun nowMillis(): Long = now
@@ -80,6 +82,8 @@ class FakeActivityRepository : ActivityRepository {
     var wordsLearned = 0
     private val dailyActivity = MutableStateFlow(emptyList<DailyActivity>())
     override fun observeDaily(days: Int): Flow<List<DailyActivity>> = dailyActivity
+    override fun observeMonth(month: YearMonth): Flow<List<DailyActivity>> =
+        dailyActivity.map { days -> days.filter { it.day.startsWith("$month-") } }
     override suspend fun daily(days: Int): List<DailyActivity> = dailyActivity.value
     override fun observeStreak(): Flow<Streak> = flowOf(streak)
     override suspend fun streak(): Streak = streak

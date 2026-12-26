@@ -3,6 +3,7 @@ package org.udmurtlang.learn.feature.menu
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,6 +17,7 @@ import org.udmurtlang.learn.domain.repository.AccountRepository
 import org.udmurtlang.learn.domain.repository.ActivityRepository
 import org.udmurtlang.learn.domain.usecase.GetWordOfDayUseCase
 import org.udmurtlang.learn.domain.usecase.UnlockAchievementsUseCase
+import java.time.YearMonth
 import javax.inject.Inject
 
 data class MenuState(
@@ -23,7 +25,6 @@ data class MenuState(
     val streak: Streak = Streak(),
     val wordOfDay: WordOfDay? = null,
     val loading: Boolean = true,
-    val monthActivity: List<DailyActivity> = emptyList(),
 )
 
 @HiltViewModel
@@ -54,14 +55,5 @@ class MenuViewModel @Inject constructor(
         }
     }
 
-    fun loadMonthActivity() {
-        viewModelScope.launch {
-            val days = activity.daily(DAYS_FETCHED)
-            _state.update { it.copy(monthActivity = days) }
-        }
-    }
-
-    private companion object {
-        const val DAYS_FETCHED = 31
-    }
+    fun observeMonthActivity(month: YearMonth): Flow<List<DailyActivity>> = activity.observeMonth(month)
 }

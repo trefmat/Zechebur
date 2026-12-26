@@ -1,7 +1,6 @@
 package org.udmurtlang.learn.feature.menu
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.widthIn
@@ -17,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -41,14 +39,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -76,13 +71,6 @@ import org.udmurtlang.learn.core.designsystem.ZcTeal
 import org.udmurtlang.learn.core.designsystem.ZcOrange
 import org.udmurtlang.learn.core.designsystem.components.StreakBadge
 import org.udmurtlang.learn.core.designsystem.components.profileDisplayName
-import org.udmurtlang.learn.domain.model.DailyActivity
-import org.udmurtlang.learn.domain.model.Streak
-import java.time.DayOfWeek
-import java.time.LocalDate
-import java.time.YearMonth
-import java.time.format.DateTimeFormatter
-import java.time.format.TextStyle
 
 @Composable
 fun MenuScreen(
@@ -102,7 +90,7 @@ fun MenuScreen(
 
     if (showCalendar) {
         StreakCalendarDialog(
-            monthActivity = state.monthActivity,
+            observeMonthActivity = viewModel::observeMonthActivity,
             streak = state.streak,
             onDismiss = { showCalendar = false },
         )
@@ -158,10 +146,7 @@ fun MenuScreen(
                             days = state.streak.current,
                             container = MaterialTheme.colorScheme.surface,
                             contentColor = MaterialTheme.colorScheme.onSurface,
-                            onClick = {
-                                showCalendar = true
-                                viewModel.loadMonthActivity()
-                            },
+                            onClick = { showCalendar = true },
                         )
                     }
                     Text(
@@ -444,145 +429,5 @@ private fun MenuGlyph(icon: ImageVector, short: Boolean = false) {
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(23.dp))
-    }
-}
-
-@Composable
-private fun StreakCalendarDialog(
-    monthActivity: List<DailyActivity>,
-    streak: Streak,
-    onDismiss: () -> Unit,
-) {
-    Dialog(onDismissRequest = onDismiss) {
-        Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.surface,
-            tonalElevation = 4.dp,
-        ) {
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 20.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text(
-                    text = stringResource(R.string.current_streak),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                Text(
-                    text = "🔥 ${streak.current} ${stringResource(R.string.streak_days)} · " +
-                        "${stringResource(R.string.best_streak)}: ${streak.best}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Spacer(modifier = Modifier.height(14.dp))
-                CalendarMonthGrid(monthActivity = monthActivity, streak = streak)
-            }
-        }
-    }
-}
-
-@Composable
-private fun CalendarMonthGrid(
-    monthActivity: List<DailyActivity>,
-    streak: Streak,
-) {
-    val month = remember { YearMonth.now() }
-    val today = remember { LocalDate.now() }
-    val locale = LocalLocale.current.platformLocale
-    val monthTitle = remember(month, locale) {
-        month.format(DateTimeFormatter.ofPattern("LLLL yyyy", locale))
-            .replaceFirstChar { it.uppercase(locale) }
-    }
-    val activeDays = monthActivity
-        .filter { it.gamesPlayed > 0 || it.wordsLearned > 0 }
-        .map { it.day }
-        .toSet()
-        .let { fromDaily ->
-            val end = streak.lastActiveDay.takeIf { it.isNotBlank() }
-                ?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
-            if (end != null && streak.current > 0) {
-                fromDaily + (0 until streak.current).map { end.minusDays(it.toLong()).toString() }.toSet()
-            } else {
-                fromDaily
-            }
-        }
-
-    Text(
-        text = monthTitle,
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurface,
-    )
-    Spacer(modifier = Modifier.height(10.dp))
-
-    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        (1..7).forEach { isoDay ->
-            Box(
-                modifier = Modifier.size(36.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = DayOfWeek.of(isoDay).getDisplayName(TextStyle.SHORT, locale),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-    }
-
-    val leadingEmpty = month.atDay(1).dayOfWeek.value - 1
-    val cells: List<LocalDate?> = List(leadingEmpty) { null } +
-        (1..month.lengthOfMonth()).map { month.atDay(it) }
-    cells.chunked(7).forEach { week ->
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            week.forEach { day ->
-                if (day == null) {
-                    Box(modifier = Modifier.size(36.dp))
-                } else {
-                    CalendarDayCell(
-                        day = day,
-                        today = today,
-                        active = day.toString() in activeDays,
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun CalendarDayCell(
-    day: LocalDate,
-    today: LocalDate,
-    active: Boolean,
-) {
-    val isToday = day == today
-    Box(
-        modifier = Modifier
-            .size(36.dp)
-            .clip(CircleShape)
-            .background(if (active) ZcRed else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
-            .then(
-                if (isToday) {
-                    Modifier.border(
-                        width = 2.dp,
-                        color = MaterialTheme.colorScheme.primary,
-                        shape = CircleShape,
-                    )
-                } else {
-                    Modifier
-                },
-            ),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = "${day.dayOfMonth}",
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = if (active) FontWeight.Black else FontWeight.SemiBold,
-            color = when {
-                active -> Color.White
-                day.isAfter(today) -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
-                else -> MaterialTheme.colorScheme.onSurface
-            },
-        )
     }
 }

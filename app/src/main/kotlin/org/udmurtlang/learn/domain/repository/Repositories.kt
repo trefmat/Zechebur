@@ -10,6 +10,7 @@ import org.udmurtlang.learn.domain.model.Topic
 import org.udmurtlang.learn.domain.model.UserProgress
 import org.udmurtlang.learn.domain.model.Word
 import org.udmurtlang.learn.domain.model.WordOfDay
+import java.time.YearMonth
 
 interface ContentRepository {
     suspend fun topics(): List<Topic>
@@ -35,6 +36,7 @@ interface GameRepository {
 
 interface ActivityRepository {
     fun observeDaily(days: Int): Flow<List<DailyActivity>>
+    fun observeMonth(month: YearMonth): Flow<List<DailyActivity>>
     fun observeStreak(): Flow<Streak>
     suspend fun daily(days: Int): List<DailyActivity>
     suspend fun streak(): Streak

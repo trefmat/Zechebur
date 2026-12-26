@@ -144,6 +144,8 @@
     <string name="accuracy">Шонер веранъёс</string>
     <string name="current_streak">Али кыӵе серия</string>
     <string name="best_streak">Мед бадӟым серия</string>
+    <string name="previous_month">Азьло толэзь</string>
+    <string name="next_month">Вуоно толэзь</string>
     <string name="mistake_words">Ӵем ышъем кылъёс</string>
     <string name="activity_week">7 нуналъя тодэтъёс</string>
     <string name="total_time">Шудон дыр</string>

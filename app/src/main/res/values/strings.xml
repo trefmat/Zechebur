@@ -145,6 +145,8 @@
     <string name="accuracy">Точность</string>
     <string name="current_streak">Текущая серия</string>
     <string name="best_streak">Лучшая серия</string>
+    <string name="previous_month">Предыдущий месяц</string>
+    <string name="next_month">Следующий месяц</string>
     <string name="mistake_words">Чаще всего ошибаешься</string>
     <string name="activity_week">Активность за 7 дней</string>
     <string name="total_time">Общее время игр</string>

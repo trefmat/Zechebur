@@ -333,7 +333,7 @@ fun SettingsScreen(
                     uriHandler.openUri("https://commons.wikimedia.org/wiki/File:Saint_Michael_the_Archangel_Church_(Izhevsk)-100.jpg")
                 }) {
                     Text(
-                        text = "© Vyacheslav Bukharov · CC BY-SA 4.0",
+                        text = "CC BY-SA 4.0",
                         style = MaterialTheme.typography.labelSmall,
                         color = scheme.onSurfaceVariant,
                     )

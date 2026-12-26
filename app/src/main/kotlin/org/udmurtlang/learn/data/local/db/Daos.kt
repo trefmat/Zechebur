@@ -86,6 +86,9 @@ interface ActivityDao {
     @Query("SELECT * FROM daily_activity WHERE day >= :sinceDay ORDER BY day")
     suspend fun since(sinceDay: String): List<DailyActivityEntity>
 
+    @Query("SELECT * FROM daily_activity WHERE day BETWEEN :firstDay AND :lastDay ORDER BY day")
+    fun observeRange(firstDay: String, lastDay: String): Flow<List<DailyActivityEntity>>
+
     @Query("SELECT * FROM daily_activity WHERE day = :day")
     suspend fun byDay(day: String): DailyActivityEntity?
 

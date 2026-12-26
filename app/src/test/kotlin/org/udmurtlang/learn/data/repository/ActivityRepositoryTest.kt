@@ -1,7 +1,9 @@
 package org.udmurtlang.learn.data.repository
 
 import java.time.LocalDate
+import java.time.YearMonth
 import kotlin.test.assertEquals
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
@@ -42,7 +44,20 @@ class ActivityRepositoryTest {
         assertEquals(1, repository.streak().current)
     }
 
-    private class StreakDao(private var saved: StreakEntity?) : ActivityDao {
+    @Test
+    fun `past month includes its first and last day only`() = runTest {
+        val stored = listOf("2026-09-30", "2026-10-01", "2026-10-31", "2026-11-01")
+            .map { DailyActivityEntity(day = it, gamesPlayed = 1) }
+        val repository = ActivityRepositoryImpl(StreakDao(null, stored), time)
+
+        val october = repository.observeMonth(YearMonth.of(2026, 10)).first()
+        assertEquals(listOf("2026-10-01", "2026-10-31"), october.map { it.day })
+    }
+
+    private class StreakDao(
+        private var saved: StreakEntity?,
+        private val activities: List<DailyActivityEntity> = emptyList(),
+    ) : ActivityDao {
         override suspend fun streak() = saved
         override fun observeStreak() = flowOf(saved)
         override suspend fun upsertStreak(entity: StreakEntity) {
@@ -50,6 +65,8 @@ class ActivityRepositoryTest {
         }
         override suspend fun since(sinceDay: String) = emptyList<DailyActivityEntity>()
         override fun observeSince(sinceDay: String) = flowOf(emptyList<DailyActivityEntity>())
+        override fun observeRange(firstDay: String, lastDay: String) =
+            flowOf(activities.filter { it.day in firstDay..lastDay })
         override suspend fun byDay(day: String): DailyActivityEntity? = null
         override suspend fun upsert(entity: DailyActivityEntity) = Unit
     }

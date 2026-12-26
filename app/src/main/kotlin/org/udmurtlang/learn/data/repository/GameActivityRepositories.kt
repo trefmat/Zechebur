@@ -19,6 +19,7 @@ import org.udmurtlang.learn.domain.repository.GameRepository
 import org.udmurtlang.learn.domain.repository.SyncQueueRepository
 import org.udmurtlang.learn.domain.repository.SyncTask
 import java.time.LocalDate
+import java.time.YearMonth
 import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -70,6 +71,10 @@ class ActivityRepositoryImpl @Inject constructor(
         dao.observeSince(sinceDay(days)).map { stored ->
             fillDays(stored.map { it.toDomain() }, days)
         }
+
+    override fun observeMonth(month: YearMonth): Flow<List<DailyActivity>> =
+        dao.observeRange(month.atDay(1).toString(), month.atEndOfMonth().toString())
+            .map { rows -> rows.map { it.toDomain() } }
 
     override suspend fun daily(days: Int): List<DailyActivity> =
         fillDays(dao.since(sinceDay(days)).map { it.toDomain() }, days)
