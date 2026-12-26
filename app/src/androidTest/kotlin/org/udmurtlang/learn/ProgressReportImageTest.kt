@@ -14,7 +14,7 @@ class ProgressReportImageTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val uri = createProgressReportImage(
             context,
-            title = "Отчёт для родителей",
+            title = context.getString(R.string.stats_title),
             learner = "Ӟечбур",
             metrics = listOf(ReportMetric("Слов изучено", "12"), ReportMetric("Точность", "83%")),
             reviewHeading = "Темы, где стоит потренироваться",

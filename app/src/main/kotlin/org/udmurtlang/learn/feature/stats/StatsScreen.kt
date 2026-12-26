@@ -262,7 +262,7 @@ fun StatsScreen(
 
         }
         val displayName = state.displayName.ifBlank { stringResource(R.string.guest_label) }
-        val reportTitle = stringResource(R.string.report_title)
+        val reportTitle = stringResource(R.string.stats_title)
         val reviewHeading = stringResource(R.string.report_weak_topics)
         val reportError = stringResource(R.string.report_image_error)
         val metrics = listOf(

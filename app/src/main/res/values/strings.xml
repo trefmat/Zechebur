@@ -149,7 +149,6 @@
     <string name="activity_week">Активность за 7 дней</string>
     <string name="total_time">Общее время игр</string>
     <string name="no_mistakes">Ошибок почти нет — супер!</string>
-    <string name="report_title">Отчёт для родителей</string>
     <string name="report_intro">Сводка прогресса за неделю</string>
     <string name="report_weak_topics">Темы, где стоит потренироваться</string>
     <string name="report_share">Поделиться отчётом</string>
