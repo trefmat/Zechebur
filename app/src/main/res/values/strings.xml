@@ -79,7 +79,7 @@
 
     <!-- Игры -->
     <string name="games_title">Игры</string>
-    <string name="games_hint">Шесть игр: выбирай и зарабатывай звёзды</string>
+    <string name="games_hint">Выбирай игру и зарабатывай звёзды</string>
     <string name="game_choice">Выбери перевод</string>
     <string name="game_choice_sub">Подбери слово</string>
     <string name="game_odd">Найди лишнее слово</string>
@@ -92,6 +92,11 @@
     <string name="game_builder_sub">Буквы по порядку</string>
     <string name="game_truefalse">Правда или ложь</string>
     <string name="game_tf_sub">Слово подходит к картинке?</string>
+    <string name="game_listening">На слух</string>
+    <string name="game_listening_sub">Послушай и выбери перевод</string>
+    <string name="game_listening_muted">Звук выключен. Прочитай слово и выбери перевод</string>
+    <string name="game_udmurt_choice">Скажи по-удмуртски</string>
+    <string name="game_udmurt_choice_sub">Выбери удмуртское слово</string>
     <string name="round_label">Раунд %1$d из %2$d</string>
     <string name="correct_answer">Молодец!</string>
     <string name="almost_answer">Почти! Ещё разок!</string>
@@ -148,6 +153,7 @@
     <string name="report_intro">Сводка прогресса за неделю</string>
     <string name="report_weak_topics">Темы, где стоит потренироваться</string>
     <string name="report_share">Поделиться отчётом</string>
+    <string name="report_image_error">Не удалось подготовить картинку отчёта</string>
 
     <!-- Профиль -->
     <string name="profile_title">Профиль</string>
@@ -170,6 +176,16 @@
     <string name="fact_4">«Ӟечбур!» — «Здравствуй!», а «Тау!» — «Спасибо!».</string>
     <string name="fact_5">Столица Удмуртии — Ижевск, по-удмуртски Ижкар.</string>
     <string name="fact_6">Государственный язык республики наряду с русским.</string>
+    <string name="fact_7">В слове «Пельнянь» две части: «пель» означает «ухо», а «нянь» — «хлеб».</string>
+    <string name="fact_8">Как в русском бывает «привет» и «доброе утро», по-удмуртски можно сказать «Салам» или «Бур ӵукна».</string>
+    <string name="fact_9">Название «Ижкар» оканчивается словом «Кар». Оно означает «город».</string>
+    <string name="fact_10">«Шур» по-удмуртски означает «река», а «Гурт» — «село» или «деревня».</string>
+    <string name="fact_11">В слове «Лызмульы» («голубика») узнаётся слово «Лыз» — «синий».</string>
+    <string name="fact_12">В удмуртском названии зайца «Лудкеч» есть слово «Кеч», которое означает «коза».</string>
+    <string name="fact_13">«Вить» — пять, а «Дас» — десять. Десять можно показать пальцами двух рук.</string>
+    <string name="fact_14">Слово «Йӧл» означает «молоко», а «Нянь» — «хлеб».</string>
+    <string name="facts_pause">Приостановить смену фактов</string>
+    <string name="facts_play">Включить смену фактов</string>
     <string name="profile_error_old">Введи старый пароль</string>
     <string name="achievements_title">Достижения</string>
     <string name="no_achievements">Первые медали уже рядом — начни играть!</string>

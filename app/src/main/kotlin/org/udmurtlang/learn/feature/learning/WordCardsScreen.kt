@@ -46,7 +46,7 @@ import org.udmurtlang.learn.core.designsystem.components.ConfettiOverlay
 import org.udmurtlang.learn.core.designsystem.components.EmptyState
 import org.udmurtlang.learn.core.designsystem.components.GameButton
 import org.udmurtlang.learn.core.designsystem.components.GhostButton
-import org.udmurtlang.learn.core.designsystem.components.ProgressLine
+import org.udmurtlang.learn.core.designsystem.components.StepArtwork
 import org.udmurtlang.learn.core.designsystem.isShortWindow
 import org.udmurtlang.learn.core.designsystem.components.WordCard
 import org.udmurtlang.learn.core.designsystem.components.ZcHeader
@@ -101,12 +101,12 @@ fun WordCardsScreen(
                 },
             )
             if (state.words.isNotEmpty()) {
-                ProgressLine(
-                    progress = (state.index + 1).toFloat() / state.words.size,
+                StepArtwork(
+                    position = state.index + 1,
+                    total = state.words.size,
                     modifier = Modifier.widthIn(max = WideContentWidth).padding(horizontal = 20.dp),
                     fill = onVivid(),
                     track = onVivid().copy(alpha = 0.25f),
-                    height = 4.dp,
                 )
             }
             BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {

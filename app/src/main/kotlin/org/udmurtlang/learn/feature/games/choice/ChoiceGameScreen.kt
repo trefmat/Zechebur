@@ -40,6 +40,7 @@ import org.udmurtlang.learn.feature.games.GameEffect
 import org.udmurtlang.learn.feature.games.FeedbackKind
 import org.udmurtlang.learn.feature.games.GameScaffold
 import org.udmurtlang.learn.feature.games.GameTintChoice
+import org.udmurtlang.learn.domain.model.GameType
 
 @Composable
 fun ChoiceGameScreen(
@@ -48,7 +49,14 @@ fun ChoiceGameScreen(
     viewModel: ChoiceGameViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    AutoPronounce(state.current?.wordId, viewModel::speakPrompt)
+    val listening = viewModel.gameType == GameType.LISTENING
+    val reverse = viewModel.gameType == GameType.UDMURT_CHOICE
+    val title = stringResource(when (viewModel.gameType) {
+        GameType.LISTENING -> R.string.game_listening
+        GameType.UDMURT_CHOICE -> R.string.game_udmurt_choice
+        else -> R.string.game_choice
+    })
+    AutoPronounce(state.current?.wordId?.takeIf { !reverse && (!listening || state.audioEnabled == true) }, viewModel::speakPrompt)
 
     LaunchedEffect(Unit) {
         viewModel.effects.collect { effect ->
@@ -59,16 +67,16 @@ fun ChoiceGameScreen(
     }
 
     GameScaffold(
-        title = stringResource(R.string.game_choice),
+        title = title,
         round = state.index + 1,
-        total = state.rounds.size.coerceAtLeast(ChoiceGameViewModel.ROUNDS),
+        total = state.rounds.size.takeIf { it > 0 } ?: ChoiceGameViewModel.ROUNDS,
         correct = state.correctCount,
         feedback = state.feedback,
         finished = state.finished,
         onBack = onBack,
         tint = GameTintChoice,
         compactHeader = true,
-        showProgress = false,
+        showProgress = state.rounds.isNotEmpty(),
         patterned = false,
         footer = {
             val feedback = state.feedback
@@ -97,7 +105,7 @@ fun ChoiceGameScreen(
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 EmptyState(
                     title = stringResource(R.string.loading),
-                    hint = stringResource(R.string.game_choice),
+                    hint = title,
                     tinted = true,
                 )
             }
@@ -111,18 +119,28 @@ fun ChoiceGameScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        text = stringResource(R.string.how_translate),
+                        text = stringResource(when {
+                            reverse -> R.string.game_udmurt_choice_sub
+                            listening && state.audioEnabled == false -> R.string.game_listening_muted
+                            listening -> R.string.game_listening_sub
+                            else -> R.string.how_translate
+                        }),
                         style = MaterialTheme.typography.bodySmall,
                         color = onVividMuted(),
-                    )
-                    Text(
-                        text = round.promptUdm,
-                        style = MaterialTheme.typography.displayLarge,
                         textAlign = TextAlign.Center,
-                        color = onVivid(),
-                        modifier = Modifier.padding(top = 12.dp),
                     )
-                    if (hasBundledSpeech(round.promptUdm)) {
+                    if (!listening || state.audioEnabled == false || state.feedback != null) {
+                        Text(
+                            text = if (reverse) round.promptRu else round.promptUdm,
+                            style = MaterialTheme.typography.displayLarge,
+                            textAlign = TextAlign.Center,
+                            color = onVivid(),
+                            modifier = Modifier.padding(top = 12.dp),
+                        )
+                    }
+                    if ((!reverse || state.feedback != null) && (!listening || state.audioEnabled == true) &&
+                        hasBundledSpeech(round.promptUdm)
+                    ) {
                         SoundButton(
                             onClick = viewModel::speakPrompt,
                             contentDescription = stringResource(R.string.pronunciation),

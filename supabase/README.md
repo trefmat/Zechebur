@@ -9,6 +9,7 @@
 | Файл | Назначение |
 |---|---|
 | `migrations/0001_init.sql` | Полная схема: profiles, topics, words, user_progress, game_results, daily_activity, word_of_day, settings, streaks, achievements; RLS, триггеры `updated_at`, индексы |
+| `migrations/0002_language_games.sql` | Добавляет два новых игровых режима в допустимые значения `game_type` |
 | `seed.sql` | Все 13 тем и 104 слова из `assets/content/content.json` + слово дня на 30 дней |
 
 ## Как включить облачный режим
@@ -19,7 +20,7 @@
    - Локальный: `supabase start` (Docker) → URL `http://10.0.2.2:54321` из эмулятора.
 2. **Примените миграции и сид**:
    ```bash
-   supabase db push          # применит migrations/0001_init.sql
+   supabase db push          # применит миграции по порядку
    psql "$SUPABASE_DB_URL" -f supabase/seed.sql
    ```
   или через SQL Editor в дашборде: вставьте содержимое файлов по порядку.

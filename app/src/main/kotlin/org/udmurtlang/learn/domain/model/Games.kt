@@ -7,6 +7,8 @@ enum class GameType(val slug: String) {
     MEMORY("memory"),
     WORD_BUILDER("word_builder"),
     TRUE_FALSE("true_false"),
+    LISTENING("listening"),
+    UDMURT_CHOICE("udmurt_choice"),
 }
 
 data class GameResult(
@@ -28,6 +30,7 @@ sealed interface GameRound {
         val promptEmoji: String,
         val options: List<String>,
         val correctIndex: Int,
+        val promptRu: String = "",
     ) : GameRound
 
     data class OddOneOut(

@@ -31,6 +31,28 @@ class GameRoundGeneratorTest {
     }
 
     @Test
+    fun `reverse choice tests Udmurt and excludes a second correct translation`() {
+        val greeting = word("a", "greetings", ru = "привет", udm = "Салам")
+        val synonym = word("b", "greetings", ru = "Привет", udm = "Чырткем")
+        val words = listOf(greeting, synonym) + pool()
+        repeat(20) {
+            val round = generator.choice(greeting, words, reverse = true)
+            assertEquals("привет", round.promptRu)
+            assertEquals("Салам", round.options[round.correctIndex])
+            assertEquals(4, round.options.size)
+            assertFalse("Чырткем" in round.options)
+        }
+    }
+
+    @Test
+    fun `a homophone is not offered as a wrong translation`() {
+        val target = word("a", "greetings", ru = "привет", udm = "Салам")
+        val homophone = word("b", "greetings", ru = "здравствуйте", udm = "салам")
+        val round = generator.choice(target, listOf(target, homophone), optionCount = 2)
+        assertEquals(listOf("привет"), round.options)
+    }
+
+    @Test
     fun `odd one out has three same topic and one odd`() {
         val grouped = mapOf(
             "a" to (1..5).map { word("a$it", "a") },

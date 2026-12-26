@@ -80,7 +80,7 @@
 
     <!-- Игры -->
     <string name="games_title">Шудонъёс</string>
-    <string name="games_hint">Куать шудон. Шуды но кизилиос басьты!</string>
+    <string name="games_hint">Шудонэз быръе но кизилиос басьты!</string>
     <string name="game_choice">Берыктонэз быръе</string>
     <string name="game_choice_sub">Шонер берыктонэз быръе</string>
     <string name="game_odd">Мултэс кылэз шедьты</string>
@@ -93,6 +93,11 @@
     <string name="game_builder_sub">Гожпусъёсысь кылэз люка</string>
     <string name="game_truefalse">Шонер-а?</string>
     <string name="game_tf_sub">Кыл суредлы тупа-а?</string>
+    <string name="game_listening">Кылзы</string>
+    <string name="game_listening_sub">Кылзы но берыктонэз быръе</string>
+    <string name="game_listening_muted">Куараз уг кыл. Кылэз лыдӟы но берыктонэз быръе</string>
+    <string name="game_udmurt_choice">Удмурт сямен вера</string>
+    <string name="game_udmurt_choice_sub">Удмурт кылэз быръе</string>
     <string name="round_label">Раунд %1$d / %2$d</string>
     <string name="correct_answer">Умой!</string>
     <string name="almost_answer">Нош ик тыршы!</string>
@@ -147,6 +152,7 @@
     <string name="report_intro">Сизьым нуналэсь тодэтъёс</string>
     <string name="report_weak_topics">Нош ик дышетоно темаос</string>
     <string name="report_share">Отчётэз ыстыны</string>
+    <string name="report_image_error">Отчётлэсь суредэз дасяны уг луы</string>
 
     <!-- Профиль -->
     <string name="profile_title">Профиль</string>
@@ -169,6 +175,16 @@
     <string name="fact_4">«Ӟечбур!» — «Здравствуй!», «Тау!» — «Спасибо!».</string>
     <string name="fact_5">Ижкар – Удмуртилэн шоркарез.</string>
     <string name="fact_6">Удмурт но ӟуч кылъёс – Удмуртиысь кун кылъёс.</string>
+    <string name="fact_7">«Пельнянь» кылын кык люкет: «пель» — «ухо», «нянь» — «хлеб».</string>
+    <string name="fact_8">Ӟечбуръяськыны «Салам» яке «Бур ӵукна» шуоно.</string>
+    <string name="fact_9">«Ижкар» нимлэн бераз «кар» кыл вань. «Кар» — «город».</string>
+    <string name="fact_10">«Шур» — «река», «гурт» — «село, деревня».</string>
+    <string name="fact_11">«Лызмульы» кылын «лыз» кыл вань. «Лыз» — «синий», «лызмульы» — «голубика».</string>
+    <string name="fact_12">«Лудкеч» кылын «кеч» кыл вань. «Кеч» — «коза», «лудкеч» — «заяц».</string>
+    <string name="fact_13">«Вить» — «пять», «дас» — «десять». Кык киын дас чуньы вань.</string>
+    <string name="fact_14">«Йӧл» — «молоко», «нянь» — «хлеб».</string>
+    <string name="facts_pause">Тодэтъёслэсь воштонзэ дугдытыны</string>
+    <string name="facts_play">Тодэтъёслэсь воштонзэ кутскыны</string>
     <string name="profile_error_old">Вуж паролез гожъя.</string>
     <string name="achievements_title">Медальёс</string>
     <string name="no_achievements">Медаль басьтон понна шудыны кутскы!</string>

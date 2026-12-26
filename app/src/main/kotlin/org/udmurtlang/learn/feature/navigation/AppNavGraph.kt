@@ -1,11 +1,8 @@
 package org.udmurtlang.learn.feature.navigation
 
-import androidx.activity.BackEventCompat
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -20,7 +17,6 @@ import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -44,7 +40,7 @@ import org.udmurtlang.learn.feature.splash.SplashScreen
 import org.udmurtlang.learn.feature.stats.StatsScreen
 import org.udmurtlang.learn.feature.wordofday.WordOfDayScreen
 
-private const val SLIDE_MS = 260
+private const val NAV_FADE_MS = 155
 
 @Composable
 fun AppNavGraph(
@@ -68,18 +64,16 @@ fun AppNavGraph(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .clipToBounds(),
-        enterTransition = { slideInHorizontally(tween(SLIDE_MS), initialOffsetX = { it }) },
-        exitTransition = { slideOutHorizontally(tween(SLIDE_MS), targetOffsetX = { -it / 4 }) },
-        popEnterTransition = { slideInHorizontally(tween(SLIDE_MS), initialOffsetX = { -it / 4 }) },
-        popExitTransition = { slideOutHorizontally(tween(SLIDE_MS), targetOffsetX = { it }) },
-        predictivePopEnterTransition = { edge ->
-            slideInHorizontally(tween(SLIDE_MS)) { if (edge == BackEventCompat.EDGE_RIGHT) it / 4 else -it / 4 }
-        },
-        predictivePopExitTransition = { edge ->
-            slideOutHorizontally(tween(SLIDE_MS)) { if (edge == BackEventCompat.EDGE_RIGHT) -it else it }
-        },
+        enterTransition = { fadeIn(tween(NAV_FADE_MS)) },
+        exitTransition = { fadeOut(tween(NAV_FADE_MS)) },
+        popEnterTransition = { fadeIn(tween(NAV_FADE_MS)) },
+        popExitTransition = { fadeOut(tween(NAV_FADE_MS)) },
+        predictivePopEnterTransition = { fadeIn(tween(NAV_FADE_MS)) },
+        predictivePopExitTransition = { fadeOut(tween(NAV_FADE_MS)) },
     ) {
-        slideIn { SplashScreen(onFinished = { route -> navController.navigate(route) { popUpTo(Routes.SPLASH) { inclusive = true } } }) }
+        composable(Routes.SPLASH) {
+            SplashScreen(onFinished = { route -> navController.navigate(route) { popUpTo(Routes.SPLASH) { inclusive = true } } })
+        }
         composable(Routes.ONBOARDING) {
             OnboardingScreen(
                 onFinished = {
@@ -191,12 +185,4 @@ fun AppNavGraph(
             )
         }
     }
-}
-
-private fun NavGraphBuilder.slideIn(content: @Composable () -> Unit) {
-    composable(
-        Routes.SPLASH,
-        enterTransition = { fadeIn() },
-        exitTransition = { fadeOut() },
-    ) { content() }
 }

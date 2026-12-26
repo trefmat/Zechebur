@@ -32,7 +32,7 @@ import org.udmurtlang.learn.core.designsystem.currentWindowClass
 import org.udmurtlang.learn.core.designsystem.isShortWindow
 import org.udmurtlang.learn.core.designsystem.isWide
 import org.udmurtlang.learn.core.designsystem.components.ConfettiOverlay
-import org.udmurtlang.learn.core.designsystem.components.ProgressLine
+import org.udmurtlang.learn.core.designsystem.components.StepArtwork
 import org.udmurtlang.learn.core.designsystem.components.StarChip
 import org.udmurtlang.learn.core.designsystem.components.ZcHeader
 import org.udmurtlang.learn.core.designsystem.onVivid
@@ -95,8 +95,9 @@ fun GameScaffold(
                 trailing = { StarChip(count = correct, tinted = tint != null) },
             )
             if (showProgress && total > 0) {
-                ProgressLine(
-                    progress = round.coerceIn(0, total).toFloat() / total,
+                StepArtwork(
+                    position = round,
+                    total = total,
                     fill = if (tint == null || brand.isDark) MaterialTheme.colorScheme.primary else Color.White,
                     track = if (tint == null || brand.isDark) MaterialTheme.colorScheme.surfaceVariant else Color.White.copy(alpha = 0.3f),
                     modifier = Modifier.widthIn(max = maxWidth).padding(horizontal = 16.dp),

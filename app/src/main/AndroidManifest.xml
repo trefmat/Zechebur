@@ -20,6 +20,16 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Zechebur">
 
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.reports"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/report_file_paths" />
+        </provider>
+
         <receiver
             android:name=".feature.widget.WordOfDayWidget"
             android:exported="false"

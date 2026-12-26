@@ -24,12 +24,14 @@ class GamesHubScreenTest {
         "Найди пару",
         "Собери слово",
         "Правда или ложь",
+        "На слух",
+        "Скажи по-удмуртски",
     )
 
     @Test
-    fun showsAllSixGames() {
+    fun showsAllEightGames() {
         compose.setContent { ZecheburTheme { GamesHubScreen(onBack = {}, onOpenGame = {}) } }
-        compose.onNodeWithText("Играсъёс").assertIsDisplayed()
+        compose.onNodeWithText("Игры").assertIsDisplayed()
         allGames.forEach { title ->
             compose.onNode(hasScrollAction()).performScrollToNode(hasText(title))
             compose.onNodeWithText(title).assertIsDisplayed()
@@ -42,8 +44,11 @@ class GamesHubScreenTest {
         compose.setContent {
             ZecheburTheme { GamesHubScreen(onBack = {}, onOpenGame = { slug = it }) }
         }
-        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Собери слово"))
-        compose.onNodeWithText("Собери слово").performClick()
-        assertEquals("word_builder", slug)
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("На слух"))
+        compose.onNodeWithText("На слух").performClick()
+        assertEquals("listening", slug)
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Скажи по-удмуртски"))
+        compose.onNodeWithText("Скажи по-удмуртски").performClick()
+        assertEquals("udmurt_choice", slug)
     }
 }

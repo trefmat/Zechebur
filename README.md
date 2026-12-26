@@ -35,7 +35,7 @@ mobile-app/
     │   ├── data/                    # Room, DataStore, assets, DI, репозитории, supabase, worker'ы
     │   ├── domain/                  # модели, use-cases, интерфейсы репозиториев (чистый Kotlin)
     │   └── feature/                 # экраны: splash, onboarding, auth, menu, learning,
-    │                                #   games(6), stats, report, wordofday, profile, settings
+    │                                #   games(8), stats, report, wordofday, profile, settings
     └── res/values(-udm)/            # строки: 144 ru + 144 udm
 ```
 
@@ -43,7 +43,7 @@ mobile-app/
 
 ## Экраны
 
-Splash → Onboarding (3 страницы, пропускается) → Auth (или гость) → Главное меню (приветствие, streak, слово дня, 4 плитки) → Обучение (13 тем, карточки со свайпом, «Знаю/Повторить», конфетти) · Игры (6: выбери перевод, лишнее слово, сортировка, память, собери слово, правда/ложь) · Статистика (графики, топ ошибок) · Отчёт для родителей (share) · Профиль (факты-карусель, медали, смена пароля, удаление аккаунта) · Настройки (звук, уведомления, геолокация, язык ru/udm, тема).
+Splash → Onboarding (3 страницы, пропускается) → Auth (или гость) → Главное меню (приветствие, streak, слово дня, 4 плитки) → Обучение (13 тем, карточки со свайпом, «Знаю/Повторить», конфетти) · Игры (8: выбери перевод, лишнее слово, сортировка, память, собери слово, правда/ложь, на слух, скажи по-удмуртски) · Статистика (графики, топ ошибок) · Отчёт для родителей (PNG) · Профиль (медали, смена пароля, удаление аккаунта) · Настройки (звук, уведомления, геолокация, язык ru/udm, тема).
 
 ## Как включить Supabase позже
 
@@ -53,7 +53,7 @@ Splash → Onboarding (3 страницы, пропускается) → Auth (�
    supabase.url=https://<project>.supabase.co
    supabase.anonKey=<anon-key>
    ```
-2. Применить миграции: `supabase start` локально или создать проект в облаке → SQL Editor → выполнить `supabase/migrations/0001_init.sql` и `supabase/seed.sql` (подробнее — `supabase/README.md`).
+2. Применить миграции: `supabase start` локально или создать проект в облаке → SQL Editor → выполнить файлы из `supabase/migrations/` по порядку, затем `supabase/seed.sql` (подробнее — `supabase/README.md`).
 3. Включить Auth (e-mail/password) и (опционально) Storage-бакет `media`.
 4. Пересобрать: `./gradlew assembleDebug`.
 
@@ -77,4 +77,4 @@ Splash → Onboarding (3 страницы, пропускается) → Auth (�
 ## Тесты
 
 - **Unit (36):** игровые алгоритмы (`GameRoundGenerator`, `GameScoring`), пароль (PBKDF2), контент-JSON (валидирует реальный ассет), вьюмодели (auth, oddoneout, sorting), разблокировка достижений (`UnlockAchievementsUseCaseTest`).
-- **Compose UI (smoke):** `MenuScreenTest`, `AuthScreenTest` (валидация формы), `GamesHubScreenTest` (все 6 игр + клик), `DesignSystemTest` (кнопки, карточка слова, орнамент). Hilt-тестовое приложение + in-memory Room (`TestModules.kt`).
+- **Compose UI (smoke):** `MenuScreenTest`, `AuthScreenTest` (валидация формы), `GamesHubScreenTest` (восемь игр и открытие новых режимов), `DesignSystemTest` (кнопки, карточка слова, орнамент). Hilt-тестовое приложение + in-memory Room (`TestModules.kt`).

@@ -49,11 +49,11 @@ object SpeechAudioAssets {
 @Composable
 fun hasBundledSpeech(text: String): Boolean {
     val assets = LocalContext.current.assets
-    return remember(assets, text) {
-        try {
-            assets.openFd(SpeechAudioAssets.path(text)).use { true }
-        } catch (_: IOException) {
-            false
-        }
-    }
+    return remember(assets, text) { hasBundledSpeech(assets, text) }
+}
+
+internal fun hasBundledSpeech(assets: AssetManager, text: String): Boolean = try {
+    assets.openFd(SpeechAudioAssets.path(text)).use { true }
+} catch (_: IOException) {
+    false
 }

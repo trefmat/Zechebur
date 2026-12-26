@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -40,7 +39,6 @@ import org.udmurtlang.learn.core.designsystem.WindowClass
 import org.udmurtlang.learn.core.designsystem.currentWindowClass
 import org.udmurtlang.learn.core.designsystem.gridSpacing
 import org.udmurtlang.learn.core.designsystem.isShortWindow
-import org.udmurtlang.learn.core.designsystem.isWide
 import org.udmurtlang.learn.core.designsystem.StarGlyph
 import org.udmurtlang.learn.core.designsystem.brandAccent
 import org.udmurtlang.learn.core.designsystem.ZcGold
@@ -48,7 +46,6 @@ import org.udmurtlang.learn.core.designsystem.Ornament
 import org.udmurtlang.learn.core.designsystem.UdmOrnament
 import org.udmurtlang.learn.core.designsystem.ZcOrange
 import org.udmurtlang.learn.core.designsystem.ZcPurple
-import org.udmurtlang.learn.core.designsystem.ZcPurpleTile
 import org.udmurtlang.learn.core.designsystem.ZcRed
 import org.udmurtlang.learn.core.designsystem.ZcTeal
 import org.udmurtlang.learn.core.designsystem.components.ZcHeader
@@ -69,6 +66,8 @@ private val entries = listOf(
     GameEntry(GameType.MEMORY, R.string.game_memory, R.string.game_memory_sub, ZcOrange, UdmOrnament.PINWHEEL),
     GameEntry(GameType.WORD_BUILDER, R.string.game_builder, R.string.game_builder_sub, ZcPurple, UdmOrnament.CROSS),
     GameEntry(GameType.TRUE_FALSE, R.string.game_truefalse, R.string.game_tf_sub, ZcRed, UdmOrnament.ARROWS),
+    GameEntry(GameType.LISTENING, R.string.game_listening, R.string.game_listening_sub, ZcTeal, UdmOrnament.HEX),
+    GameEntry(GameType.UDMURT_CHOICE, R.string.game_udmurt_choice, R.string.game_udmurt_choice_sub, ZcPurple, UdmOrnament.STAR),
 )
 
 @Composable
@@ -99,14 +98,14 @@ fun GamesHubScreen(
             val widthForText = maxWidth / LocalDensity.current.fontScale.coerceAtLeast(1f)
             val columns = when {
                 widthForText < 280.dp -> 1
-                window == WindowClass.EXPANDED || short && window.isWide -> 3
+                window == WindowClass.EXPANDED || short && widthForText >= 600.dp -> 4
                 else -> 2
             }
             val rows = (entries.size + columns - 1) / columns
             val spacing = window.gridSpacing
             val bottomPadding = 16.dp
             val rowHeight = (maxHeight - bottomPadding - spacing * (rows - 1)) / rows
-            val minHeight = rowHeight.coerceIn(if (short) 102.dp else 148.dp, if (window.isWide) 210.dp else 158.dp)
+            val minHeight = rowHeight.coerceAtLeast(if (short) 108.dp else 126.dp)
             LazyVerticalGrid(
                 columns = GridCells.Fixed(columns),
                 modifier = Modifier.fillMaxSize(),

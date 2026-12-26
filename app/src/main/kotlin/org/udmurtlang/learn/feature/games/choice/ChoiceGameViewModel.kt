@@ -1,8 +1,12 @@
 package org.udmurtlang.learn.feature.games.choice
 
+import android.content.Context
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -10,12 +14,15 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.udmurtlang.learn.core.common.TimeProvider
 import org.udmurtlang.learn.core.media.FeedbackPort
 import org.udmurtlang.learn.core.media.WordSpeaker
+import org.udmurtlang.learn.core.media.hasBundledSpeech
 import org.udmurtlang.learn.domain.game.GameRoundGenerator
 import org.udmurtlang.learn.domain.model.GameRound
 import org.udmurtlang.learn.domain.model.GameType
+import org.udmurtlang.learn.domain.repository.SettingsRepository
 import org.udmurtlang.learn.domain.usecase.GetGameWordsUseCase
 import org.udmurtlang.learn.domain.usecase.MarkAnswerUseCase
 import org.udmurtlang.learn.domain.usecase.SubmitGameResultUseCase
@@ -32,6 +39,7 @@ data class ChoiceState(
     val feedback: FeedbackKind? = null,
     val selected: Int? = null,
     val locked: Boolean = false,
+    val audioEnabled: Boolean? = null,
 ) {
     val current: GameRound.Choice? get() = rounds.getOrNull(index)
     val finished: Boolean get() = rounds.isNotEmpty() && index >= rounds.size
@@ -44,16 +52,24 @@ sealed interface ChoiceIntent {
 
 @HiltViewModel
 class ChoiceGameViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle,
+    @ApplicationContext context: Context,
     getWords: GetGameWordsUseCase,
     submit: SubmitGameResultUseCase,
     markAnswer: MarkAnswerUseCase,
     feedback: FeedbackPort,
     time: TimeProvider,
+    settings: SettingsRepository,
     private val speaker: WordSpeaker,
 ) : ViewModel() {
 
     private val generator = GameRoundGenerator(Random.Default)
-    private val session = GameSession(GameType.CHOICE, submit, markAnswer, feedback, time)
+    val gameType = when (savedStateHandle.get<String>("slug")) {
+        GameType.LISTENING.slug -> GameType.LISTENING
+        GameType.UDMURT_CHOICE.slug -> GameType.UDMURT_CHOICE
+        else -> GameType.CHOICE
+    }
+    private val session = GameSession(gameType, submit, markAnswer, feedback, time)
 
     private val _state = MutableStateFlow(ChoiceState())
     val state: StateFlow<ChoiceState> = _state.asStateFlow()
@@ -63,10 +79,27 @@ class ChoiceGameViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            val words = getWords(GameType.CHOICE, ROUNDS)
-            val rounds = words.map { generator.choice(it, words) }
+            val candidates = getWords(gameType, if (gameType == GameType.CHOICE) ROUNDS else ROUNDS * 3)
+            val words = if (gameType == GameType.LISTENING) withContext(Dispatchers.IO) {
+                candidates.filter { hasBundledSpeech(context.assets, it.udm) }
+            } else candidates
+            val prompts = when (gameType) {
+                GameType.LISTENING -> words.distinctBy { it.udm.lowercase() }
+                GameType.UDMURT_CHOICE -> words.distinctBy { it.ru.lowercase() }
+                else -> words
+            }
+            val rounds = prompts.take(ROUNDS).map {
+                generator.choice(it, words, reverse = gameType == GameType.UDMURT_CHOICE)
+            }
             _state.update { it.copy(rounds = rounds) }
             if (rounds.isEmpty()) finish()
+        }
+        if (gameType == GameType.LISTENING) {
+            viewModelScope.launch {
+                settings.settings.collect { current ->
+                    _state.update { it.copy(audioEnabled = current.soundEnabled && current.ttsVolume > 0f) }
+                }
+            }
         }
     }
 
@@ -112,7 +145,7 @@ class ChoiceGameViewModel @Inject constructor(
             val result = session.finish(total)
             _effects.send(
                 GameEffect.Finished(
-                    slug = GameType.CHOICE.slug,
+                    slug = gameType.slug,
                     score = result.score,
                     correct = result.correct,
                     total = total,

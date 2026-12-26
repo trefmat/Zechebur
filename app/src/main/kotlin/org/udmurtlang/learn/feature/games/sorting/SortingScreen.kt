@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -22,7 +20,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.udmurtlang.learn.core.designsystem.components.VocabularyPicture
 import org.udmurtlang.learn.R
 import org.udmurtlang.learn.core.designsystem.AdaptivePanes
 import org.udmurtlang.learn.core.designsystem.currentWindowClass
@@ -105,7 +102,6 @@ fun SortingScreen(
                                 ChoiceTile(
                                     label = item.udm,
                                     modifier = Modifier.weight(1f),
-                                    pictureWordId = item.wordId,
                                     state = if (state.selectedItemIndex == index) TileState.CORRECT else TileState.NEUTRAL,
                                     enabled = !state.locked,
                                     onClick = {
@@ -151,14 +147,11 @@ fun SortingScreen(
                                                     color = MaterialTheme.colorScheme.surfaceVariant,
                                                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 ) {
-                                                    Row(
+                                                    Text(
+                                                        text = item.udm,
+                                                        style = MaterialTheme.typography.labelMedium,
                                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                                        verticalAlignment = Alignment.CenterVertically,
-                                                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                                    ) {
-                                                        VocabularyPicture(item.wordId, Modifier.size(26.dp))
-                                                        Text(item.udm, style = MaterialTheme.typography.labelMedium)
-                                                    }
+                                                    )
                                                 }
                                             }
                                         }

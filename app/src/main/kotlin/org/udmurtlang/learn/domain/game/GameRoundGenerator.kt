@@ -46,13 +46,15 @@ object SortingThemes {
 
 class GameRoundGenerator(private val random: Random) {
 
-    fun choice(word: Word, pool: List<Word>, optionCount: Int = 4): GameRound.Choice {
-        val correct = word.ru
-        val others = (pool - word)
+    fun choice(word: Word, pool: List<Word>, optionCount: Int = 4, reverse: Boolean = false): GameRound.Choice {
+        fun prompt(item: Word) = if (reverse) item.ru else item.udm
+        fun answer(item: Word) = if (reverse) item.udm else item.ru
+        val correct = answer(word)
+        val others = pool.filterNot { prompt(it).equals(prompt(word), ignoreCase = true) }
             .shuffled(random)
-            .map { it.ru }
-            .filter { it != correct }
-            .distinct()
+            .map(::answer)
+            .filterNot { it.equals(correct, ignoreCase = true) }
+            .distinctBy { it.lowercase() }
             .take(optionCount - 1)
         val options = (others + correct).shuffled(random)
         return GameRound.Choice(
@@ -61,6 +63,7 @@ class GameRoundGenerator(private val random: Random) {
             promptEmoji = word.emoji,
             options = options,
             correctIndex = options.indexOf(correct),
+            promptRu = word.ru,
         )
     }
 

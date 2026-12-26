@@ -1,6 +1,8 @@
 package org.udmurtlang.learn.feature.stats
 
+import android.content.ClipData
 import android.content.Intent
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,6 +27,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -36,6 +42,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.udmurtlang.learn.core.designsystem.components.VocabularyPictures
 import org.udmurtlang.learn.core.designsystem.components.VocabularyPicture
 import org.udmurtlang.learn.R
@@ -72,6 +82,8 @@ fun StatsScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snapshot = state.snapshot
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var sharing by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -250,27 +262,44 @@ fun StatsScreen(
 
         }
         val displayName = state.displayName.ifBlank { stringResource(R.string.guest_label) }
-        val shareText = buildString {
-            appendLine("${stringResource(R.string.report_title)} — $displayName")
-            appendLine(stringResource(R.string.you_learned_words, snapshot.wordsKnown))
-            appendLine("${stringResource(R.string.accuracy)}: ${(snapshot.accuracy * 100).toInt()}%")
-            appendLine("${stringResource(R.string.games_played)}: ${snapshot.gamesPlayed}")
-            appendLine("${stringResource(R.string.streak_days)}: ${snapshot.currentStreak}")
-            if (snapshot.weakTopics.isNotEmpty()) {
-                appendLine()
-                appendLine(stringResource(R.string.report_weak_topics))
-                snapshot.weakTopics.forEach { appendLine("• ${it.titleRu} / ${it.titleUdm}") }
-            }
-        }
+        val reportTitle = stringResource(R.string.report_title)
+        val reviewHeading = stringResource(R.string.report_weak_topics)
+        val reportError = stringResource(R.string.report_image_error)
+        val metrics = listOf(
+            ReportMetric(stringResource(R.string.words_learned), snapshot.wordsKnown.toString()),
+            ReportMetric(stringResource(R.string.accuracy), "${(snapshot.accuracy * 100).toInt()}%"),
+            ReportMetric(stringResource(R.string.games_played), snapshot.gamesPlayed.toString()),
+            ReportMetric(stringResource(R.string.streak_days), snapshot.currentStreak.toString()),
+        )
         GameButton(
             text = stringResource(R.string.report_share),
             icon = Icons.Filled.Share,
+            enabled = !sharing,
             onClick = {
-                val intent = Intent(Intent.ACTION_SEND).apply {
-                    type = "text/plain"
-                    putExtra(Intent.EXTRA_TEXT, shareText)
+                sharing = true
+                scope.launch {
+                    try {
+                        val report = withContext(Dispatchers.IO) {
+                            createProgressReportImage(
+                                context, reportTitle, displayName, metrics, reviewHeading,
+                                snapshot.weakTopics.map { "${it.titleUdm} / ${it.titleRu}" },
+                            )
+                        }
+                        val intent = Intent(Intent.ACTION_SEND).apply {
+                            type = "image/png"
+                            putExtra(Intent.EXTRA_STREAM, report)
+                            clipData = ClipData.newUri(context.contentResolver, reportTitle, report)
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        context.startActivity(Intent.createChooser(intent, null))
+                    } catch (error: CancellationException) {
+                        throw error
+                    } catch (_: Exception) {
+                        Toast.makeText(context, reportError, Toast.LENGTH_SHORT).show()
+                    } finally {
+                        sharing = false
+                    }
                 }
-                context.startActivity(Intent.createChooser(intent, null))
             },
             containerColor = MaterialTheme.colorScheme.inverseSurface,
             contentColor = MaterialTheme.colorScheme.inverseOnSurface,

@@ -30,7 +30,6 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -103,6 +102,7 @@ class MainActivity : AppCompatActivity() {
         val currentSystemDark by rememberUpdatedState(systemDark)
         val currentLanguage by rememberUpdatedState(language)
         val progress = remember { Animatable(0f) }
+        val languageVeil = remember { Animatable(0f) }
         var bounds by remember { mutableStateOf(Rect.Zero) }
         var changing by remember { mutableStateOf(false) }
         var previousFrame by remember { mutableStateOf<AppearanceFrame?>(null) }
@@ -123,10 +123,14 @@ class MainActivity : AppCompatActivity() {
             changing = true
             scope.launch {
                 try {
-                    val revealFrom = when (selection) {
-                        is AppearanceSelection.Theme -> selection.centerInWindow ?: bounds.center
-                        is AppearanceSelection.Language -> null
+                    if (selection is AppearanceSelection.Language) {
+                        languageVeil.animateTo(0.82f, tween(115))
+                        apply()
+                        withTimeoutOrNull(1_200L) { snapshotFlow { targetApplied() }.first { it } }
+                        languageVeil.animateTo(0f, tween(210))
+                        return@launch
                     }
+                    val revealFrom = (selection as AppearanceSelection.Theme).centerInWindow ?: bounds.center
                     val frame = withTimeoutOrNull(250L) { captureAppearance(window, bounds, revealFrom) }
                     if (frame != null) {
                         progress.snapTo(0f)
@@ -137,7 +141,7 @@ class MainActivity : AppCompatActivity() {
                         progress.animateTo(
                             1f,
                             tween(
-                                durationMillis = if (frame.revealCenter == null) 240 else 420,
+                                durationMillis = 420,
                                 easing = FastOutSlowInEasing,
                             ),
                         )
@@ -150,68 +154,53 @@ class MainActivity : AppCompatActivity() {
         }
 
         val frame = previousFrame
-        val languageOverlay = frame != null && frame.revealCenter == null
         Box(Modifier.fillMaxSize().onGloballyPositioned { bounds = it.boundsInWindow() }) {
-            ZecheburTheme(darkTheme = darkTheme, animatePalette = frame?.revealCenter == null) {
-                val transition = remember { Animatable(1f) }
-                var lastLanguage by remember { mutableStateOf(language) }
-                LaunchedEffect(language) {
-                    if (lastLanguage != language) {
-                        lastLanguage = language
-                        if (!languageOverlay) {
-                            transition.snapTo(0f)
-                            transition.animateTo(1f, tween(durationMillis = 240, easing = FastOutSlowInEasing))
-                        }
-                    }
-                }
+            ZecheburTheme(darkTheme = darkTheme, animatePalette = frame == null) {
                 Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-                    Box(
-                        Modifier.fillMaxSize().graphicsLayer {
-                            alpha = if (languageOverlay) 1f else 0.72f + 0.28f * transition.value
-                            translationY = if (languageOverlay) 8.dp.toPx() * (1f - progress.value)
-                            else 6.dp.toPx() * (1f - transition.value)
-                        },
-                    ) {
-                        AppViewport {
-                            val navController = rememberNavController()
-                            val entry by navController.currentBackStackEntryAsState()
-                            val route = entry?.destination?.route
-                            val openWordFromWidget by widgetWordRequested.collectAsStateWithLifecycle()
-                            LaunchedEffect(openWordFromWidget, route) {
-                                if (!openWordFromWidget) return@LaunchedEffect
-                                when (route) {
-                                    null, Routes.SPLASH, Routes.ONBOARDING, Routes.AUTH -> return@LaunchedEffect
-                                    Routes.WORD_OF_DAY -> Unit
-                                    else -> navController.navigate(Routes.WORD_OF_DAY) { launchSingleTop = true }
-                                }
-                                widgetWordRequested.value = false
+                    AppViewport {
+                        val navController = rememberNavController()
+                        val entry by navController.currentBackStackEntryAsState()
+                        val route = entry?.destination?.route
+                        val openWordFromWidget by widgetWordRequested.collectAsStateWithLifecycle()
+                        LaunchedEffect(openWordFromWidget, route) {
+                            if (!openWordFromWidget) return@LaunchedEffect
+                            when (route) {
+                                null, Routes.SPLASH, Routes.ONBOARDING, Routes.AUTH -> return@LaunchedEffect
+                                Routes.WORD_OF_DAY -> Unit
+                                else -> navController.navigate(Routes.WORD_OF_DAY) { launchSingleTop = true }
                             }
-                            val wide = currentWindowClass().isWide
-                            val vividTop = when (route) {
-                                null, Routes.SPLASH, Routes.MENU, Routes.CARDS, Routes.RESULT, Routes.WORD_OF_DAY -> true
-                                Routes.AUTH, Routes.ONBOARDING -> !wide
-                                Routes.GAME -> when (entry?.arguments?.getString("slug")) {
-                                    GameType.CHOICE.slug, GameType.ODD_ONE_OUT.slug,
-                                    GameType.SORTING.slug, GameType.TRUE_FALSE.slug -> true
-                                    else -> false
-                                }
+                            widgetWordRequested.value = false
+                        }
+                        val wide = currentWindowClass().isWide
+                        val vividTop = when (route) {
+                            null, Routes.SPLASH, Routes.MENU, Routes.CARDS, Routes.RESULT, Routes.WORD_OF_DAY -> true
+                            Routes.AUTH, Routes.ONBOARDING -> !wide
+                            Routes.GAME -> when (entry?.arguments?.getString("slug")) {
+                                GameType.CHOICE.slug, GameType.ODD_ONE_OUT.slug,
+                                GameType.SORTING.slug, GameType.TRUE_FALSE.slug,
+                                GameType.LISTENING.slug, GameType.UDMURT_CHOICE.slug -> true
                                 else -> false
                             }
-                            val lightBars = MaterialTheme.colorScheme.background.luminance() > 0.18f
-                            SideEffect {
-                                WindowCompat.getInsetsController(window, window.decorView).apply {
-                                    isAppearanceLightStatusBars = lightBars && !vividTop
-                                    isAppearanceLightNavigationBars = lightBars
-                                }
-                            }
-                            AppNavGraph(
-                                wordSpeaker = wordSpeaker,
-                                onAppearanceChange = ::changeAppearance,
-                                appearanceChanging = changing,
-                                navController = navController,
-                            )
+                            else -> false
                         }
+                        val lightBars = MaterialTheme.colorScheme.background.luminance() > 0.18f
+                        SideEffect {
+                            WindowCompat.getInsetsController(window, window.decorView).apply {
+                                isAppearanceLightStatusBars = lightBars && !vividTop
+                                isAppearanceLightNavigationBars = lightBars
+                            }
+                        }
+                        AppNavGraph(
+                            wordSpeaker = wordSpeaker,
+                            onAppearanceChange = ::changeAppearance,
+                            appearanceChanging = changing,
+                            navController = navController,
+                        )
                     }
+                    Box(
+                        Modifier.matchParentSize().graphicsLayer { alpha = languageVeil.value }
+                            .background(MaterialTheme.colorScheme.background),
+                    )
                 }
             }
             frame?.let { AppearanceOverlay(it) { progress.value } }

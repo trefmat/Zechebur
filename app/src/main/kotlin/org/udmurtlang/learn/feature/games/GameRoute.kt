@@ -21,7 +21,8 @@ fun GameRoute(
         onFinished(gameType.slug, score, correct, total)
     }
     when (gameType) {
-        GameType.CHOICE -> ChoiceGameScreen(onFinished = finish, onBack = onBack)
+        GameType.CHOICE, GameType.LISTENING, GameType.UDMURT_CHOICE ->
+            ChoiceGameScreen(onFinished = finish, onBack = onBack)
         GameType.ODD_ONE_OUT -> OddOneOutScreen(onFinished = finish, onBack = onBack, onSpeak = onSpeak)
         GameType.SORTING -> SortingScreen(onFinished = finish, onBack = onBack, onSpeak = onSpeak)
         GameType.MEMORY -> MemoryScreen(onFinished = finish, onBack = onBack)
