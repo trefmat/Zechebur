@@ -175,11 +175,14 @@ class MainActivity : AppCompatActivity() {
                         val vividTop = when (route) {
                             null, Routes.SPLASH, Routes.MENU, Routes.CARDS, Routes.RESULT, Routes.WORD_OF_DAY -> true
                             Routes.AUTH, Routes.ONBOARDING -> !wide
-                            Routes.GAME -> when (entry?.arguments?.getString("slug")) {
-                                GameType.CHOICE.slug, GameType.ODD_ONE_OUT.slug,
-                                GameType.SORTING.slug, GameType.TRUE_FALSE.slug,
-                                GameType.LISTENING.slug, GameType.UDMURT_CHOICE.slug -> true
-                                else -> false
+                            Routes.GAME -> when {
+                                !entry?.arguments?.getString("missed").isNullOrBlank() -> true
+                                else -> when (entry?.arguments?.getString("slug")) {
+                                    GameType.CHOICE.slug, GameType.ODD_ONE_OUT.slug,
+                                    GameType.SORTING.slug, GameType.TRUE_FALSE.slug,
+                                    GameType.LISTENING.slug, GameType.UDMURT_CHOICE.slug -> true
+                                    else -> false
+                                }
                             }
                             else -> false
                         }

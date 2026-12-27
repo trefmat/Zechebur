@@ -3,7 +3,6 @@ package org.udmurtlang.learn.feature.games
 import org.udmurtlang.learn.core.common.TimeProvider
 import org.udmurtlang.learn.core.media.FeedbackPort
 import org.udmurtlang.learn.domain.game.GameScoring
-import org.udmurtlang.learn.domain.model.GameResult
 import org.udmurtlang.learn.domain.model.GameType
 import org.udmurtlang.learn.domain.usecase.MarkAnswerUseCase
 import org.udmurtlang.learn.domain.usecase.SubmitGameResultUseCase
@@ -15,6 +14,7 @@ class GameSession(
     private val markAnswer: MarkAnswerUseCase,
     private val feedback: FeedbackPort,
     private val time: TimeProvider,
+    private val isReview: Boolean = false,
 ) {
     var correct: Int = 0
         private set
@@ -24,8 +24,9 @@ class GameSession(
         private set
 
     private val startedAt = time.nowMillis()
+    private val missedWords = linkedSetOf<String>()
 
-    suspend fun answer(wordId: String, isCorrect: Boolean): Boolean {
+    suspend fun answer(wordId: String, isCorrect: Boolean, pairedWordId: String? = null): Boolean {
         markAnswer(wordId, isCorrect)
         if (isCorrect) {
             correct++
@@ -33,6 +34,8 @@ class GameSession(
             bestStreak = maxOf(bestStreak, streak)
             feedback.onCorrect()
         } else {
+            missedWords.add(wordId)
+            pairedWordId?.let(missedWords::add)
             streak = 0
             feedback.onWrong()
         }
@@ -43,14 +46,27 @@ class GameSession(
 
     fun victory() = feedback.onVictory()
 
-    suspend fun finish(total: Int): GameResult =
-        submit(
-            gameType = gameType,
+    suspend fun finish(total: Int): GameEffect.Finished {
+        val score = if (isReview) {
+            0
+        } else {
+            submit(
+                gameType = gameType,
+                correct = correct,
+                total = total,
+                bestStreak = bestStreak,
+                durationMs = time.nowMillis() - startedAt,
+            ).score
+        }
+        return GameEffect.Finished(
+            slug = gameType.slug,
+            score = score,
             correct = correct,
             total = total,
-            bestStreak = bestStreak,
-            durationMs = time.nowMillis() - startedAt,
+            missedWordIds = missedWords.toList(),
+            isReview = isReview,
         )
+    }
 }
 
 sealed interface GameEffect {
@@ -59,6 +75,8 @@ sealed interface GameEffect {
         val score: Int,
         val correct: Int,
         val total: Int,
+        val missedWordIds: List<String>,
+        val isReview: Boolean,
     ) : GameEffect
 }
 

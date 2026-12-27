@@ -35,7 +35,7 @@ import org.udmurtlang.learn.feature.games.GameTintOdd
 
 @Composable
 fun OddOneOutScreen(
-    onFinished: (Int, Int, Int) -> Unit,
+    onFinished: (GameEffect.Finished) -> Unit,
     onBack: () -> Unit,
     onSpeak: (String) -> Unit,
     viewModel: OddOneOutViewModel = hiltViewModel(),
@@ -45,7 +45,7 @@ fun OddOneOutScreen(
     LaunchedEffect(Unit) {
         viewModel.effects.collect { effect ->
             if (effect is GameEffect.Finished) {
-                onFinished(effect.score, effect.correct, effect.total)
+                onFinished(effect)
             }
         }
     }

@@ -39,7 +39,7 @@ import org.udmurtlang.learn.feature.games.GameTintTrueFalse
 
 @Composable
 fun TrueFalseScreen(
-    onFinished: (Int, Int, Int) -> Unit,
+    onFinished: (GameEffect.Finished) -> Unit,
     onBack: () -> Unit,
     viewModel: TrueFalseViewModel = hiltViewModel(),
 ) {
@@ -50,7 +50,7 @@ fun TrueFalseScreen(
     LaunchedEffect(Unit) {
         viewModel.effects.collect { effect ->
             if (effect is GameEffect.Finished) {
-                onFinished(effect.score, effect.correct, effect.total)
+                onFinished(effect)
             }
         }
     }

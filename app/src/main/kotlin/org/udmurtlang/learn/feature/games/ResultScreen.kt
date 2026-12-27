@@ -48,6 +48,7 @@ import org.udmurtlang.learn.core.designsystem.studyCardColor
 @Composable
 fun ResultScreen(
     onPlayAgain: (String) -> Unit,
+    onReviewMistakes: (String, List<String>) -> Unit,
     onToMenu: () -> Unit,
     onBack: () -> Unit = onToMenu,
     viewModel: ResultViewModel = hiltViewModel(),
@@ -85,7 +86,7 @@ fun ResultScreen(
         ) {
             val summary: @Composable () -> Unit = {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (!state.isReview) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         repeat(3) { index ->
                             StarGlyph(
                                 size = 40.dp,
@@ -94,32 +95,32 @@ fun ResultScreen(
                         }
                     }
                     Text(
-                        text = stringResource(R.string.game_finished),
+                        text = stringResource(if (state.isReview) R.string.review_finished else R.string.game_finished),
                         style = MaterialTheme.typography.displaySmall,
                         color = onVivid(),
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(top = 12.dp),
                     )
-                    Text(
+                    if (!state.isReview) Text(
                         text = stringResource(mood),
                         style = MaterialTheme.typography.bodyMedium,
                         color = onVividMuted(),
                         modifier = Modifier.padding(top = 4.dp, bottom = 22.dp),
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                        StatTile(
+                        if (!state.isReview) StatTile(
                             value = "${state.score}",
                             caption = scoreLabel,
                             container = studyCardColor(),
                             modifier = Modifier.weight(1f),
                         )
                         StatTile(
-                            value = "+${state.correct}",
+                            value = if (state.isReview) "${state.correct}/${state.total}" else "+${state.correct}",
                             caption = wordsLabel,
                             container = studyCardColor(),
                             modifier = Modifier.weight(1f),
                         )
-                        StatTile(
+                        if (!state.isReview) StatTile(
                             value = "$stars",
                             caption = starsLabel,
                             container = studyCardColor(),
@@ -137,6 +138,15 @@ fun ResultScreen(
                         diamondSize = 56.dp,
                         modifier = Modifier.padding(top = 28.dp, bottom = 20.dp),
                     )
+                    if (state.slug.isNotBlank() && state.missedWordIds.isNotEmpty()) {
+                        GameButton(
+                            text = stringResource(R.string.review_mistakes),
+                            onClick = { onReviewMistakes(state.slug, state.missedWordIds) },
+                            containerColor = MaterialTheme.colorScheme.inverseSurface,
+                            contentColor = MaterialTheme.colorScheme.inverseOnSurface,
+                            modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
+                        )
+                    }
                     GameButton(
                         text = stringResource(R.string.play_again),
                         onClick = { state.slug.takeIf { it.isNotBlank() }?.let(onPlayAgain) },
@@ -167,5 +177,5 @@ fun ResultScreen(
             }
         }
     }
-    ConfettiOverlay(active = state.stars >= 2)
+    ConfettiOverlay(active = !state.isReview && state.stars >= 2)
 }

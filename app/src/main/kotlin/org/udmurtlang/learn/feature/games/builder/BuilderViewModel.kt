@@ -162,15 +162,7 @@ class BuilderViewModel @Inject constructor(
         viewModelScope.launch {
             session.victory()
             val total = _state.value.rounds.size
-            val result = session.finish(total)
-            _effects.send(
-                GameEffect.Finished(
-                    slug = GameType.WORD_BUILDER.slug,
-                    score = result.score,
-                    correct = result.correct,
-                    total = total,
-                ),
-            )
+            _effects.send(session.finish(total))
         }
     }
 

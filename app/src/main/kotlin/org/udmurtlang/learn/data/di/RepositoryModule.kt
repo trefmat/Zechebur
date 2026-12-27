@@ -10,7 +10,6 @@ import org.udmurtlang.learn.data.repository.ContentRepositoryImpl
 import org.udmurtlang.learn.data.repository.GameRepositoryImpl
 import org.udmurtlang.learn.data.repository.ProgressRepositoryImpl
 import org.udmurtlang.learn.data.repository.SettingsRepositoryImpl
-import org.udmurtlang.learn.data.repository.SyncQueueRepositoryImpl
 import org.udmurtlang.learn.data.repository.WordOfDayRepositoryImpl
 import org.udmurtlang.learn.domain.repository.AchievementRepository
 import org.udmurtlang.learn.domain.repository.ActivityRepository
@@ -18,7 +17,6 @@ import org.udmurtlang.learn.domain.repository.ContentRepository
 import org.udmurtlang.learn.domain.repository.GameRepository
 import org.udmurtlang.learn.domain.repository.ProgressRepository
 import org.udmurtlang.learn.domain.repository.SettingsRepository
-import org.udmurtlang.learn.domain.repository.SyncQueueRepository
 import org.udmurtlang.learn.domain.repository.WordOfDayRepository
 import javax.inject.Singleton
 
@@ -49,10 +47,6 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindWordOfDayRepository(impl: WordOfDayRepositoryImpl): WordOfDayRepository
-
-    @Binds
-    @Singleton
-    abstract fun bindSyncQueueRepository(impl: SyncQueueRepositoryImpl): SyncQueueRepository
 
     @Binds
     @Singleton

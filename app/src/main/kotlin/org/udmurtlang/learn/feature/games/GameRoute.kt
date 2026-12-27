@@ -12,21 +12,23 @@ import org.udmurtlang.learn.domain.model.GameType
 @Composable
 fun GameRoute(
     slug: String,
-    onFinished: (String, Int, Int, Int) -> Unit,
+    isReview: Boolean,
+    onFinished: (GameEffect.Finished) -> Unit,
     onBack: () -> Unit,
     onSpeak: (String) -> Unit,
 ) {
     val gameType = GameType.entries.find { it.slug == slug } ?: GameType.CHOICE
-    val finish: (Int, Int, Int) -> Unit = { score, correct, total ->
-        onFinished(gameType.slug, score, correct, total)
+    if (isReview) {
+        ChoiceGameScreen(onFinished = { onFinished(it.copy(slug = gameType.slug)) }, onBack = onBack)
+        return
     }
     when (gameType) {
         GameType.CHOICE, GameType.LISTENING, GameType.UDMURT_CHOICE ->
-            ChoiceGameScreen(onFinished = finish, onBack = onBack)
-        GameType.ODD_ONE_OUT -> OddOneOutScreen(onFinished = finish, onBack = onBack, onSpeak = onSpeak)
-        GameType.SORTING -> SortingScreen(onFinished = finish, onBack = onBack, onSpeak = onSpeak)
-        GameType.MEMORY -> MemoryScreen(onFinished = finish, onBack = onBack)
-        GameType.WORD_BUILDER -> BuilderScreen(onFinished = finish, onBack = onBack)
-        GameType.TRUE_FALSE -> TrueFalseScreen(onFinished = finish, onBack = onBack)
+            ChoiceGameScreen(onFinished = onFinished, onBack = onBack)
+        GameType.ODD_ONE_OUT -> OddOneOutScreen(onFinished = onFinished, onBack = onBack, onSpeak = onSpeak)
+        GameType.SORTING -> SortingScreen(onFinished = onFinished, onBack = onBack, onSpeak = onSpeak)
+        GameType.MEMORY -> MemoryScreen(onFinished = onFinished, onBack = onBack)
+        GameType.WORD_BUILDER -> BuilderScreen(onFinished = onFinished, onBack = onBack)
+        GameType.TRUE_FALSE -> TrueFalseScreen(onFinished = onFinished, onBack = onBack)
     }
 }

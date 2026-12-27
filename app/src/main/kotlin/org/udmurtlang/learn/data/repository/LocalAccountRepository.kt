@@ -28,10 +28,16 @@ class LocalAccountRepository @Inject constructor(
 
     override val isCloudMode: Boolean = false
 
-    override fun observeProfile(): Flow<Profile?> =
+    private fun observeAccount(): Flow<AccountEntity?> =
         dataStore.sessionId.flatMapLatest { sessionId ->
-            if (sessionId == null) flowOf(null) else dao.observeById(sessionId).mapOrNull()
+            if (sessionId == null) flowOf(null) else dao.observeById(sessionId)
         }
+
+    override fun observeProfile(): Flow<Profile?> = observeAccount().map { it?.toProfile() }
+
+    internal fun observeCloudUserId(): Flow<String?> = observeAccount().map { entity ->
+        entity?.takeIf { !it.isGuest && it.passwordHash == null }?.id
+    }
 
     override suspend fun register(email: String, password: String, name: String): Result<Profile> {
         val normalized = email.trim().lowercase()
@@ -116,12 +122,12 @@ class LocalAccountRepository @Inject constructor(
     }
 
     /** Отражение облачного аккаунта в локальной таблице (единый UI для обоих режимов). */
-    suspend fun attachCloudAccount(userId: String, email: String, name: String): Profile {
+    suspend fun attachCloudAccount(userId: String, email: String, name: String, avatar: String): Profile {
         val entity = AccountEntity(
             id = userId,
             email = email,
             displayName = name.trim().limitDisplayName().ifBlank { "Юный лингвист" },
-            avatar = DEFAULT_AVATAR,
+            avatar = avatar,
             isGuest = false,
             passwordHash = null,
             createdAt = time.nowMillis(),
@@ -144,8 +150,6 @@ class LocalAccountRepository @Inject constructor(
         avatar = avatar,
         isGuest = isGuest,
     )
-
-    private fun Flow<AccountEntity?>.mapOrNull(): Flow<Profile?> = map { it?.toProfile() }
 
     private companion object {
         const val GUEST_EMAIL = "guest@local"

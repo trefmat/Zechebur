@@ -1,5 +1,6 @@
 package org.udmurtlang.learn.data.local.db
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
@@ -61,6 +62,7 @@ data class GameResultEntity(
     val durationMs: Long,
     val playedAt: Long,
     val clientUuid: String = "",
+    @ColumnInfo(defaultValue = "0") val cloudSynced: Boolean = false,
 )
 
 @Entity(tableName = "daily_activity")

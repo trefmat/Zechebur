@@ -63,7 +63,7 @@ import org.udmurtlang.learn.feature.games.GameScaffold
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun BuilderScreen(
-    onFinished: (Int, Int, Int) -> Unit,
+    onFinished: (GameEffect.Finished) -> Unit,
     onBack: () -> Unit,
     viewModel: BuilderViewModel = hiltViewModel(),
 ) {
@@ -73,7 +73,7 @@ fun BuilderScreen(
     LaunchedEffect(Unit) {
         viewModel.effects.collect { effect ->
             if (effect is GameEffect.Finished) {
-                onFinished(effect.score, effect.correct, effect.total)
+                onFinished(effect)
             }
         }
     }

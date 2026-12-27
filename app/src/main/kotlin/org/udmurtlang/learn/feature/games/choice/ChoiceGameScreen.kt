@@ -44,16 +44,17 @@ import org.udmurtlang.learn.domain.model.GameType
 
 @Composable
 fun ChoiceGameScreen(
-    onFinished: (Int, Int, Int) -> Unit,
+    onFinished: (GameEffect.Finished) -> Unit,
     onBack: () -> Unit,
     viewModel: ChoiceGameViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val listening = viewModel.gameType == GameType.LISTENING
     val reverse = viewModel.gameType == GameType.UDMURT_CHOICE
-    val title = stringResource(when (viewModel.gameType) {
-        GameType.LISTENING -> R.string.game_listening
-        GameType.UDMURT_CHOICE -> R.string.game_udmurt_choice
+    val title = stringResource(when {
+        viewModel.isReview -> R.string.review_mistakes
+        listening -> R.string.game_listening
+        reverse -> R.string.game_udmurt_choice
         else -> R.string.game_choice
     })
     AutoPronounce(state.current?.wordId?.takeIf { !reverse && (!listening || state.audioEnabled == true) }, viewModel::speakPrompt)
@@ -61,7 +62,7 @@ fun ChoiceGameScreen(
     LaunchedEffect(Unit) {
         viewModel.effects.collect { effect ->
             if (effect is GameEffect.Finished) {
-                onFinished(effect.score, effect.correct, effect.total)
+                onFinished(effect)
             }
         }
     }

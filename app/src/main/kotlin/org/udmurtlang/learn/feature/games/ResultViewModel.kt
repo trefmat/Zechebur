@@ -18,6 +18,8 @@ data class ResultState(
     val score: Int = 0,
     val correct: Int = 0,
     val total: Int = 0,
+    val missedWordIds: List<String> = emptyList(),
+    val isReview: Boolean = false,
 ) {
     val stars: Int get() = GameScoring.stars(correct, total)
     val gameType: GameType? get() = GameType.entries.find { it.slug == slug }
@@ -35,11 +37,14 @@ class ResultViewModel @Inject constructor(
             score = savedStateHandle.get<Int>("score") ?: 0,
             correct = savedStateHandle.get<Int>("correct") ?: 0,
             total = savedStateHandle.get<Int>("total") ?: 0,
+            missedWordIds = savedStateHandle.get<String>("missed")?.split(',')
+                .orEmpty().filter(String::isNotBlank),
+            isReview = savedStateHandle.get<Boolean>("review") ?: false,
         ),
     )
     val state: StateFlow<ResultState> = _state.asStateFlow()
 
     init {
-        viewModelScope.launch { unlockAchievements() }
+        if (!_state.value.isReview) viewModelScope.launch { unlockAchievements() }
     }
 }

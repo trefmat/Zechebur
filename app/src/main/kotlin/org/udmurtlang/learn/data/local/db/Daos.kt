@@ -64,17 +64,23 @@ interface ProgressDao {
 
 @Dao
 interface GameResultDao {
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(entity: GameResultEntity)
 
-    @Query("SELECT * FROM game_results ORDER BY playedAt DESC")
-    fun observeAll(): Flow<List<GameResultEntity>>
+    @Query("SELECT * FROM game_results WHERE userId = :owner ORDER BY playedAt DESC")
+    fun observeAll(owner: String): Flow<List<GameResultEntity>>
 
-    @Query("SELECT * FROM game_results ORDER BY playedAt DESC")
-    suspend fun all(): List<GameResultEntity>
+    @Query("SELECT * FROM game_results WHERE userId = :owner ORDER BY playedAt DESC")
+    suspend fun all(owner: String): List<GameResultEntity>
 
-    @Query("SELECT COUNT(*) FROM game_results")
-    suspend fun count(): Int
+    @Query("SELECT COUNT(*) FROM game_results WHERE userId = :owner")
+    suspend fun count(owner: String): Int
+
+    @Query("SELECT * FROM game_results WHERE userId = :owner AND cloudSynced = 0 ORDER BY playedAt, id LIMIT :limit")
+    suspend fun pendingCloudResults(owner: String, limit: Int): List<GameResultEntity>
+
+    @Query("UPDATE game_results SET cloudSynced = 1 WHERE userId = :owner AND id IN (:ids)")
+    suspend fun markCloudSynced(owner: String, ids: List<String>)
 
 }
 
@@ -139,22 +145,4 @@ interface AchievementDao {
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(entity: AchievementEntity)
-}
-
-@Dao
-interface SyncQueueDao {
-    @Insert
-    suspend fun insert(entity: SyncQueueEntity): Long
-
-    @Query("SELECT * FROM sync_queue WHERE synced = 0 ORDER BY updatedAt LIMIT :limit")
-    suspend fun pending(limit: Int): List<SyncQueueEntity>
-
-    @Query("SELECT COUNT(*) FROM sync_queue WHERE synced = 0")
-    suspend fun pendingCount(): Int
-
-    @Query("UPDATE sync_queue SET synced = 1 WHERE id IN (:ids)")
-    suspend fun markSynced(ids: List<Long>)
-
-    @Query("DELETE FROM sync_queue WHERE id NOT IN (SELECT id FROM sync_queue ORDER BY updatedAt DESC LIMIT :keep)")
-    suspend fun trim(keep: Int)
 }

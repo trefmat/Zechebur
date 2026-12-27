@@ -17,7 +17,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         AchievementEntity::class,
         SyncQueueEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -27,9 +27,14 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun activityDao(): ActivityDao
     abstract fun accountDao(): AccountDao
     abstract fun achievementDao(): AchievementDao
-    abstract fun syncQueueDao(): SyncQueueDao
 
     companion object {
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE game_results ADD COLUMN cloudSynced INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
         // v2: добавлена таблица медалей, без потери прогресса
         val MIGRATION_1_2 = object : Migration(1, 2) {
             override fun migrate(db: SupportSQLiteDatabase) {

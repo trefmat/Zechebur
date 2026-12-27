@@ -116,6 +116,8 @@
     <string name="your_score">Тонлэн баллъёсыд: %1$d</string>
     <string name="stars_award">Кизилиос: %1$d</string>
     <string name="play_again">Нош ик шудыны</string>
+    <string name="review_mistakes">Ышъем кылъёсты нош ик эскероно</string>
+    <string name="review_finished">Тыршон быдӥз</string>
     <string name="to_menu">Менюе</string>
     <string name="sort_drag_hint">Кылэз быръе, собере люкетэз быръе.</string>
     <string name="sort_animals">Пемӧсъёс</string>

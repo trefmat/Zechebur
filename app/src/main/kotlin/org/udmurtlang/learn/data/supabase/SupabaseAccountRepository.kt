@@ -4,10 +4,8 @@ import io.github.jan.supabase.auth.providers.builtin.Email
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.from
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.serialization.Serializable
-import org.udmurtlang.learn.core.common.TimeProvider
-import org.udmurtlang.learn.data.local.db.ProgressDao
-import org.udmurtlang.learn.data.local.db.ProgressEntity
 import org.udmurtlang.learn.data.repository.LocalAccountRepository
 import org.udmurtlang.learn.domain.model.Profile
 import org.udmurtlang.learn.domain.model.limitDisplayName
@@ -16,10 +14,10 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Serializable
-data class ProfilePatch(val display_name: String, val updated_at: Long)
+private data class ProfilePatch(val display_name: String)
 
 @Serializable
-data class AvatarPatch(val avatar: String, val updated_at: Long)
+private data class AvatarPatch(val avatar: String)
 
 /**
  * Облачная реализация аккаунта: включается только при SUPABASE_ENABLED = true.
@@ -29,8 +27,6 @@ data class AvatarPatch(val avatar: String, val updated_at: Long)
 class SupabaseAccountRepository @Inject constructor(
     private val provider: SupabaseProvider,
     private val local: LocalAccountRepository,
-    private val progressDao: ProgressDao,
-    private val time: TimeProvider,
 ) : AccountRepository {
 
     override val isCloudMode: Boolean get() = provider.isReady
@@ -48,11 +44,7 @@ class SupabaseAccountRepository @Inject constructor(
                 }
                 val uid = provider.client.auth.currentUserOrNull()?.id
                     ?: return Result.failure(Exception("Письмо с подтверждением отправлено. Проверьте почту."))
-                provider.client.from("profiles").upsert(
-                    RemoteProfile(id = uid, display_name = name.trim().limitDisplayName().ifBlank { "Юный лингвист" }),
-                ) { onConflict = "id" }
-                mergeWithCloud(uid)
-                local.attachCloudAccount(uid, email.trim().lowercase(), name)
+                attachProfile(uid, email.trim().lowercase(), name)
             }
         }
 
@@ -67,8 +59,7 @@ class SupabaseAccountRepository @Inject constructor(
                 }
                 val uid = provider.client.auth.currentUserOrNull()?.id
                     ?: error("Не удалось войти. Попробуйте ещё разок!")
-                mergeWithCloud(uid)
-                local.attachCloudAccount(uid, email.trim().lowercase(), email.substringBefore('@'))
+                attachProfile(uid, email.trim().lowercase(), email.substringBefore('@'))
             }
         }
 
@@ -81,17 +72,21 @@ class SupabaseAccountRepository @Inject constructor(
 
     override suspend fun updateName(name: String) {
         local.updateName(name)
+        if (!provider.isReady) return
         val uid = provider.client.auth.currentUserOrNull()?.id ?: return
+        if (local.observeCloudUserId().first() != uid) return
         provider.client.from("profiles").update(
-            ProfilePatch(display_name = name.trim().limitDisplayName(), updated_at = time.nowMillis()),
+            ProfilePatch(display_name = name.trim().limitDisplayName()),
         ) { filter { eq("id", uid) } }
     }
 
     override suspend fun updateAvatar(avatar: String) {
         local.updateAvatar(avatar)
+        if (!provider.isReady) return
         val uid = provider.client.auth.currentUserOrNull()?.id ?: return
+        if (local.observeCloudUserId().first() != uid) return
         provider.client.from("profiles").update(
-            AvatarPatch(avatar = avatar, updated_at = time.nowMillis()),
+            AvatarPatch(avatar = avatar),
         ) { filter { eq("id", uid) } }
     }
 
@@ -114,56 +109,12 @@ class SupabaseAccountRepository @Inject constructor(
         local.deleteAccount()
     }
 
-    /** Слияние: счётчики по слову — максимум, статус known побеждает. */
-    private suspend fun mergeWithCloud(userId: String) {
-        val localRows = progressDao.all()
-        if (localRows.isNotEmpty()) {
-            provider.client.from("user_progress").upsert(
-                localRows.map {
-                    RemoteProgress(
-                        user_id = userId,
-                        word_id = it.wordId,
-                        status = it.status,
-                        correct_count = it.correctCount,
-                        wrong_count = it.wrongCount,
-                        last_answer_at = it.lastAnswerAt,
-                        client_uuid = it.clientUuid.ifBlank { it.wordId },
-                        updated_at = it.updatedAt,
-                    )
-                },
-            ) { onConflict = "user_id,word_id" }
-        }
-        val remote = provider.client.from("user_progress")
-            .select { filter { eq("user_id", userId) } }
-            .decodeList<RemoteProgress>()
-        remote.forEach { r ->
-            val current = progressDao.get(r.word_id)
-            val merged = if (current == null) {
-                ProgressEntity(
-                    wordId = r.word_id,
-                    status = r.status,
-                    correctCount = r.correct_count,
-                    wrongCount = r.wrong_count,
-                    lastAnswerAt = r.last_answer_at,
-                    clientUuid = r.client_uuid,
-                    updatedAt = r.updated_at,
-                )
-            } else {
-                val maxCorrect = maxOf(current.correctCount, r.correct_count)
-                val maxWrong = maxOf(current.wrongCount, r.wrong_count)
-                current.copy(
-                    status = when {
-                        current.status == "known" || r.status == "known" -> "known"
-                        maxCorrect > 0 -> "learning"
-                        else -> "new"
-                    },
-                    correctCount = maxCorrect,
-                    wrongCount = maxWrong,
-                    lastAnswerAt = maxOf(current.lastAnswerAt, r.last_answer_at),
-                    updatedAt = maxOf(current.updatedAt, r.updated_at),
-                )
+    private suspend fun attachProfile(userId: String, email: String, name: String): Profile {
+        val profiles = provider.client.from("profiles")
+        val profile = profiles.select { filter { eq("id", userId) } }.decodeSingleOrNull<RemoteProfile>()
+            ?: RemoteProfile(userId, name.trim().limitDisplayName().ifBlank { "Юный лингвист" }).also { created ->
+                profiles.upsert(created) { onConflict = "id" }
             }
-            progressDao.upsert(merged)
-        }
+        return local.attachCloudAccount(userId, email, profile.display_name, profile.avatar)
     }
 }

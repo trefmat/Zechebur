@@ -1,6 +1,12 @@
 package org.udmurtlang.learn.data.repository
 
+import android.content.Context
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import org.udmurtlang.learn.core.common.TimeProvider
 import org.udmurtlang.learn.data.local.db.ActivityDao
@@ -8,57 +14,58 @@ import org.udmurtlang.learn.data.local.db.DailyActivityEntity
 import org.udmurtlang.learn.data.local.db.GameResultDao
 import org.udmurtlang.learn.data.local.db.GameResultEntity
 import org.udmurtlang.learn.data.local.db.StreakEntity
-import org.udmurtlang.learn.data.local.db.SyncQueueDao
-import org.udmurtlang.learn.data.local.db.SyncQueueEntity
+import org.udmurtlang.learn.data.local.db.ProgressEntity
+import org.udmurtlang.learn.data.supabase.SupabaseProvider
+import org.udmurtlang.learn.data.supabase.SyncWorker
 import org.udmurtlang.learn.data.mapper.toDomain
 import org.udmurtlang.learn.domain.model.DailyActivity
 import org.udmurtlang.learn.domain.model.GameResult
 import org.udmurtlang.learn.domain.model.Streak
 import org.udmurtlang.learn.domain.repository.ActivityRepository
 import org.udmurtlang.learn.domain.repository.GameRepository
-import org.udmurtlang.learn.domain.repository.SyncQueueRepository
-import org.udmurtlang.learn.domain.repository.SyncTask
 import java.time.LocalDate
 import java.time.YearMonth
-import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
 class GameRepositoryImpl @Inject constructor(
     private val dao: GameResultDao,
-    private val syncQueue: SyncQueueRepository,
+    private val account: LocalAccountRepository,
+    provider: SupabaseProvider,
+    @ApplicationContext private val context: Context,
 ) : GameRepository {
 
+    private val gameOwner = if (provider.isReady) {
+        account.observeCloudUserId().map { it ?: ProgressEntity.LOCAL_USER }.distinctUntilChanged()
+    } else {
+        flowOf(ProgressEntity.LOCAL_USER)
+    }
+
     override suspend fun saveResult(result: GameResult) {
-        val entity = GameResultEntity(
-            id = result.id,
-            gameType = result.gameType.slug,
-            score = result.score,
-            correct = result.correct,
-            total = result.total,
-            durationMs = result.durationMs,
-            playedAt = result.playedAt,
-            clientUuid = UUID.randomUUID().toString(),
+        val owner = gameOwner.first()
+        dao.insert(
+            GameResultEntity(
+                id = result.id,
+                userId = owner,
+                gameType = result.gameType.slug,
+                score = result.score,
+                correct = result.correct,
+                total = result.total,
+                durationMs = result.durationMs,
+                playedAt = result.playedAt,
+                clientUuid = result.id,
+            ),
         )
-        dao.insert(entity)
-        syncQueue.enqueue(
-            ENTITY_GAMES,
-            result.id,
-            """{"id":"${result.id}","game_type":"${result.gameType.slug}","score":${result.score},"correct":${result.correct},"total":${result.total},"duration_sec":${result.durationMs / 1000},"played_at":${result.playedAt},"client_uuid":"${entity.clientUuid}"}""",
-        )
+        if (owner != ProgressEntity.LOCAL_USER) SyncWorker.request(context)
     }
 
     override fun observeResults(): Flow<List<GameResult>> =
-        dao.observeAll().map { list -> list.map { it.toDomain() } }
+        gameOwner.flatMapLatest(dao::observeAll).map { list -> list.map { it.toDomain() } }
 
-    override suspend fun results(): List<GameResult> = dao.all().map { it.toDomain() }
+    override suspend fun results(): List<GameResult> = dao.all(gameOwner.first()).map { it.toDomain() }
 
-    override suspend fun count(): Int = dao.count()
-
-    private companion object {
-        const val ENTITY_GAMES = "game_results"
-    }
+    override suspend fun count(): Int = dao.count(gameOwner.first())
 }
 
 @Singleton
@@ -137,38 +144,5 @@ class ActivityRepositoryImpl @Inject constructor(
             val day = today.minusDays(offset.toLong()).toString()
             byDay[day] ?: DailyActivity(day = day)
         }
-    }
-}
-
-@Singleton
-class SyncQueueRepositoryImpl @Inject constructor(
-    private val dao: SyncQueueDao,
-    private val time: TimeProvider,
-) : SyncQueueRepository {
-
-    override suspend fun enqueue(entityType: String, entityId: String, payload: String) {
-        dao.insert(
-            SyncQueueEntity(
-                entityType = entityType,
-                entityId = entityId,
-                payload = payload,
-                clientUuid = UUID.randomUUID().toString(),
-                updatedAt = time.nowMillis(),
-            ),
-        )
-        if (dao.pendingCount() > QUEUE_LIMIT) dao.trim(QUEUE_LIMIT)
-    }
-
-    override suspend fun pending(limit: Int): List<SyncTask> =
-        dao.pending(limit).map {
-            SyncTask(it.id, it.entityType, it.entityId, it.payload, it.clientUuid, it.updatedAt)
-        }
-
-    override suspend fun markSynced(ids: List<Long>) = dao.markSynced(ids)
-
-    override suspend fun pendingCount(): Int = dao.pendingCount()
-
-    private companion object {
-        const val QUEUE_LIMIT = 1000
     }
 }

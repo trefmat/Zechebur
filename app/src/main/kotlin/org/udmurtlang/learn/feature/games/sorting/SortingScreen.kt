@@ -35,7 +35,7 @@ import org.udmurtlang.learn.feature.games.GameTintSorting
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SortingScreen(
-    onFinished: (Int, Int, Int) -> Unit,
+    onFinished: (GameEffect.Finished) -> Unit,
     onBack: () -> Unit,
     onSpeak: (String) -> Unit,
     viewModel: SortingViewModel = hiltViewModel(),
@@ -45,7 +45,7 @@ fun SortingScreen(
     LaunchedEffect(Unit) {
         viewModel.effects.collect { effect ->
             if (effect is GameEffect.Finished) {
-                onFinished(effect.score, effect.correct, effect.total)
+                onFinished(effect)
             }
         }
     }

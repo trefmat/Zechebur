@@ -106,15 +106,7 @@ class OddOneOutViewModel @Inject constructor(
         viewModelScope.launch {
             session.victory()
             val total = _state.value.rounds.size
-            val result = session.finish(total)
-            _effects.send(
-                GameEffect.Finished(
-                    slug = GameType.ODD_ONE_OUT.slug,
-                    score = result.score,
-                    correct = result.correct,
-                    total = total,
-                ),
-            )
+            _effects.send(session.finish(total))
         }
     }
 

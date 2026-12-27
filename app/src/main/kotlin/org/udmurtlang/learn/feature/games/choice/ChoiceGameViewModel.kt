@@ -64,12 +64,15 @@ class ChoiceGameViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val generator = GameRoundGenerator(Random.Default)
-    val gameType = when (savedStateHandle.get<String>("slug")) {
+    private val reviewWordIds = savedStateHandle.get<String>("missed")?.split(',')
+        .orEmpty().filter(String::isNotBlank).distinct()
+    val isReview = reviewWordIds.isNotEmpty()
+    val gameType = when (savedStateHandle.get<String>("slug").takeUnless { isReview }) {
         GameType.LISTENING.slug -> GameType.LISTENING
         GameType.UDMURT_CHOICE.slug -> GameType.UDMURT_CHOICE
         else -> GameType.CHOICE
     }
-    private val session = GameSession(gameType, submit, markAnswer, feedback, time)
+    private val session = GameSession(gameType, submit, markAnswer, feedback, time, isReview = isReview)
 
     private val _state = MutableStateFlow(ChoiceState())
     val state: StateFlow<ChoiceState> = _state.asStateFlow()
@@ -79,6 +82,12 @@ class ChoiceGameViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
+            if (isReview) {
+                val rounds = getWords.forReview(reviewWordIds, generator)
+                _state.update { it.copy(rounds = rounds) }
+                if (rounds.isEmpty()) finish()
+                return@launch
+            }
             val candidates = getWords(gameType, if (gameType == GameType.CHOICE) ROUNDS else ROUNDS * 3)
             val words = if (gameType == GameType.LISTENING) withContext(Dispatchers.IO) {
                 candidates.filter { hasBundledSpeech(context.assets, it.udm) }
@@ -142,15 +151,7 @@ class ChoiceGameViewModel @Inject constructor(
         viewModelScope.launch {
             session.victory()
             val total = _state.value.rounds.size
-            val result = session.finish(total)
-            _effects.send(
-                GameEffect.Finished(
-                    slug = gameType.slug,
-                    score = result.score,
-                    correct = result.correct,
-                    total = total,
-                ),
-            )
+            _effects.send(session.finish(total))
         }
     }
 

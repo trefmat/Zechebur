@@ -15,7 +15,6 @@ import org.udmurtlang.learn.data.local.db.AppDatabase
 import org.udmurtlang.learn.data.local.db.ContentDao
 import org.udmurtlang.learn.data.local.db.GameResultDao
 import org.udmurtlang.learn.data.local.db.ProgressDao
-import org.udmurtlang.learn.data.local.db.SyncQueueDao
 import javax.inject.Singleton
 
 /** In-memory Room вместо файла БД ради изоляции тестов. */
@@ -34,5 +33,4 @@ object TestDatabaseModule {
     @Provides fun provideActivityDao(db: AppDatabase): ActivityDao = db.activityDao()
     @Provides fun provideAccountDao(db: AppDatabase): AccountDao = db.accountDao()
     @Provides fun provideAchievementDao(db: AppDatabase): AchievementDao = db.achievementDao()
-    @Provides fun provideSyncQueueDao(db: AppDatabase): SyncQueueDao = db.syncQueueDao()
 }

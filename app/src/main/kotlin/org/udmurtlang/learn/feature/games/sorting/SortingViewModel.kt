@@ -119,15 +119,7 @@ class SortingViewModel @Inject constructor(
         viewModelScope.launch {
             session.victory()
             val total = _state.value.round?.items?.size ?: 0
-            val result = session.finish(total)
-            _effects.send(
-                GameEffect.Finished(
-                    slug = GameType.SORTING.slug,
-                    score = result.score,
-                    correct = result.correct,
-                    total = total,
-                ),
-            )
+            _effects.send(session.finish(total))
         }
     }
 

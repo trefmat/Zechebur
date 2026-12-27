@@ -1,6 +1,7 @@
 package org.udmurtlang.learn.domain.usecase
 
 import org.udmurtlang.learn.domain.game.GameRoundGenerator
+import org.udmurtlang.learn.domain.model.GameRound
 import org.udmurtlang.learn.domain.model.GameType
 import org.udmurtlang.learn.domain.model.Word
 import org.udmurtlang.learn.domain.model.pictureMeaningKey
@@ -26,6 +27,12 @@ class GetGameWordsUseCase @Inject constructor(
                 .shuffled().distinctBy(Word::pictureMeaningKey).take(count)
             else -> words.shuffled().take(count)
         }
+    }
+
+    suspend fun forReview(wordIds: List<String>, generator: GameRoundGenerator): List<GameRound.Choice> {
+        val words = content.allWords()
+        val byId = words.associateBy(Word::id)
+        return wordIds.distinct().mapNotNull(byId::get).map { generator.choice(it, words) }
     }
 }
 

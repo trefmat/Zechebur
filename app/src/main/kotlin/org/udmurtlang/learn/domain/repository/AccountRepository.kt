@@ -21,20 +21,3 @@ interface SettingsRepository {
     val settings: Flow<AppSettings>
     suspend fun update(transform: (AppSettings) -> AppSettings)
 }
-
-data class SyncTask(
-    val id: Long,
-    val entityType: String,
-    val entityId: String,
-    val payload: String,
-    val clientUuid: String,
-    val updatedAt: Long,
-)
-
-/** Очередь офлайн-действий; пустует, пока SUPABASE_ENABLED = false. */
-interface SyncQueueRepository {
-    suspend fun enqueue(entityType: String, entityId: String, payload: String)
-    suspend fun pending(limit: Int): List<SyncTask>
-    suspend fun markSynced(ids: List<Long>)
-    suspend fun pendingCount(): Int
-}

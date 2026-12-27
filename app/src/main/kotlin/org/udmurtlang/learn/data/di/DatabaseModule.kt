@@ -20,7 +20,6 @@ import org.udmurtlang.learn.data.local.db.AppDatabase
 import org.udmurtlang.learn.data.local.db.ContentDao
 import org.udmurtlang.learn.data.local.db.GameResultDao
 import org.udmurtlang.learn.data.local.db.ProgressDao
-import org.udmurtlang.learn.data.local.db.SyncQueueDao
 import javax.inject.Singleton
 
 @Module
@@ -31,7 +30,7 @@ object DatabaseModule {
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): AppDatabase =
         Room.databaseBuilder(context, AppDatabase::class.java, "zechebur.db")
-            .addMigrations(AppDatabase.MIGRATION_1_2)
+            .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3)
             .fallbackToDestructiveMigration(dropAllTables = true)
             .build()
 
@@ -41,7 +40,6 @@ object DatabaseModule {
     @Provides fun provideActivityDao(db: AppDatabase): ActivityDao = db.activityDao()
     @Provides fun provideAccountDao(db: AppDatabase): AccountDao = db.accountDao()
     @Provides fun provideAchievementDao(db: AppDatabase): AchievementDao = db.achievementDao()
-    @Provides fun provideSyncQueueDao(db: AppDatabase): SyncQueueDao = db.syncQueueDao()
 }
 
 @Module

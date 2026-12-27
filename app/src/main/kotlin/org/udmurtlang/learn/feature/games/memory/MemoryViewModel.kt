@@ -76,7 +76,9 @@ class MemoryViewModel @Inject constructor(
 
         val matched = first.wordId == card.wordId
         viewModelScope.launch {
-            session.answer(if (first.isEmoji) card.wordId else first.wordId, matched)
+            val prompt = if (first.isEmoji) card else first
+            val other = if (first.isEmoji) first else card
+            session.answer(prompt.wordId, matched, pairedWordId = other.wordId)
             delay(if (matched) FEEDBACK_MS else WRONG_MS)
             val matchedIds = if (matched) state.matchedWordIds + card.wordId else state.matchedWordIds
             val finished = matchedIds.size * 2 == state.cards.size
@@ -89,15 +91,7 @@ class MemoryViewModel @Inject constructor(
         viewModelScope.launch {
             session.victory()
             val total = _state.value.cards.size / 2
-            val result = session.finish(total)
-            _effects.send(
-                GameEffect.Finished(
-                    slug = GameType.MEMORY.slug,
-                    score = result.score,
-                    correct = result.correct,
-                    total = total,
-                ),
-            )
+            _effects.send(session.finish(total))
         }
     }
 

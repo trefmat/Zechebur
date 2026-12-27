@@ -118,13 +118,20 @@ fun AppNavGraph(
         }
         composable(
             Routes.GAME,
-            arguments = listOf(navArgument("slug") { type = NavType.StringType }),
+            arguments = listOf(
+                navArgument("slug") { type = NavType.StringType },
+                navArgument("missed") {
+                    type = NavType.StringType
+                    defaultValue = ""
+                },
+            ),
         ) { gameEntry ->
             GameRoute(
                 slug = gameEntry.arguments?.getString("slug").orEmpty(),
-                onFinished = { slug, score, correct, total ->
+                isReview = !gameEntry.arguments?.getString("missed").isNullOrBlank(),
+                onFinished = { result ->
                     if (navController.currentBackStackEntry == gameEntry) {
-                        navController.navigate(Routes.result(slug, score, correct, total)) {
+                        navController.navigate(Routes.result(result)) {
                             popUpTo(Routes.GAMES)
                         }
                     }
@@ -140,9 +147,20 @@ fun AppNavGraph(
                 navArgument("score") { type = NavType.IntType },
                 navArgument("correct") { type = NavType.IntType },
                 navArgument("total") { type = NavType.IntType },
+                navArgument("missed") {
+                    type = NavType.StringType
+                    defaultValue = ""
+                },
+                navArgument("review") {
+                    type = NavType.BoolType
+                    defaultValue = false
+                },
             ),
         ) {
             ResultScreen(
+                onReviewMistakes = { slug, missed ->
+                    navController.navigate(Routes.game(slug, missed)) { popUpTo(Routes.GAMES) }
+                },
                 onPlayAgain = { slug ->
                     navController.navigate(Routes.game(slug)) { popUpTo(Routes.GAMES) }
                 },

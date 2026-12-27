@@ -55,7 +55,7 @@ import org.udmurtlang.learn.feature.games.GameEffect
 
 @Composable
 fun MemoryScreen(
-    onFinished: (Int, Int, Int) -> Unit,
+    onFinished: (GameEffect.Finished) -> Unit,
     onBack: () -> Unit,
     viewModel: MemoryViewModel = hiltViewModel(),
 ) {
@@ -65,7 +65,7 @@ fun MemoryScreen(
     val scheme = MaterialTheme.colorScheme
     LaunchedEffect(Unit) {
         viewModel.effects.collect { effect ->
-            if (effect is GameEffect.Finished) onFinished(effect.score, effect.correct, effect.total)
+            if (effect is GameEffect.Finished) onFinished(effect)
         }
     }
 

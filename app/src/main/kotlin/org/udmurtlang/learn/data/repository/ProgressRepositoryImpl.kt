@@ -11,7 +11,6 @@ import org.udmurtlang.learn.domain.model.ProgressStatus
 import org.udmurtlang.learn.domain.model.UserProgress
 import org.udmurtlang.learn.domain.repository.ContentRepository
 import org.udmurtlang.learn.domain.repository.ProgressRepository
-import org.udmurtlang.learn.domain.repository.SyncQueueRepository
 import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -20,7 +19,6 @@ import javax.inject.Singleton
 class ProgressRepositoryImpl @Inject constructor(
     private val dao: ProgressDao,
     private val content: ContentRepository,
-    private val syncQueue: SyncQueueRepository,
     private val time: TimeProvider,
 ) : ProgressRepository {
 
@@ -54,7 +52,6 @@ class ProgressRepositoryImpl @Inject constructor(
             updatedAt = now,
         )
         dao.upsert(updated)
-        syncQueue.enqueue(ENTITY_PROGRESS, wordId, updated.toSyncPayload())
     }
 
     override suspend fun markKnown(wordId: String) {
@@ -70,16 +67,11 @@ class ProgressRepositoryImpl @Inject constructor(
             updatedAt = now,
         )
         dao.upsert(updated)
-        syncQueue.enqueue(ENTITY_PROGRESS, wordId, updated.toSyncPayload())
     }
 
     override suspend fun knownWordIds(): Set<String> = dao.knownWordIds().toSet()
 
-    private fun ProgressEntity.toSyncPayload(): String =
-        """{"word_id":"$wordId","status":"$status","correct_count":$correctCount,"wrong_count":$wrongCount,"last_answer_at":$lastAnswerAt,"client_uuid":"$clientUuid","updated_at":$updatedAt}"""
-
     private companion object {
         const val KNOWN_THRESHOLD = 2
-        const val ENTITY_PROGRESS = "user_progress"
     }
 }

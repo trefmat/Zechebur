@@ -117,6 +117,8 @@
     <string name="your_score">Твой счёт: %1$d</string>
     <string name="stars_award">Звёзды: %1$d</string>
     <string name="play_again">Играть ещё</string>
+    <string name="review_mistakes">Повторить ошибки</string>
+    <string name="review_finished">Тренировка завершена</string>
     <string name="to_menu">В меню</string>
     <string name="sort_drag_hint">Выбери слово, затем подходящую категорию</string>
     <string name="sort_animals">Животные</string>
