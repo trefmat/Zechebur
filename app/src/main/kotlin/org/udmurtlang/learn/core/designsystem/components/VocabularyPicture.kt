@@ -184,7 +184,6 @@ fun VocabularyPicture(
         number != null -> NumberPicture(number.toString(), number, modifier, contentDescription)
         wordId == "numbers" -> NumberPicture("1–10", null, modifier, contentDescription)
         wordId == "colors_79" && LocalBrand.current.isDark -> OutlinedBlackSwatch(modifier, contentDescription)
-        resource != 0 && LocalBrand.current.isDark -> TransparentVocabularyArtwork(resource, modifier, contentDescription)
         resource != 0 -> Image(
             painter = painterResource(resource),
             contentDescription = contentDescription,

@@ -27,7 +27,6 @@ import org.udmurtlang.learn.core.designsystem.components.GameButton
 import org.udmurtlang.learn.core.designsystem.components.TileState
 import org.udmurtlang.learn.core.designsystem.components.VocabularyPicture
 import org.udmurtlang.learn.core.designsystem.components.WordCard
-import org.udmurtlang.learn.core.designsystem.components.withTransparentBackground
 import org.udmurtlang.learn.domain.model.Word
 
 class DesignSystemTest {
@@ -130,19 +129,32 @@ class DesignSystemTest {
     }
 
     @Test
-    fun transparentArtworkKeepsWhiteSwatchAndFlagStripe() {
+    fun vocabularyResourcesPreserveIntentionalWhiteAreas() {
         val resources = InstrumentationRegistry.getInstrumentation().targetContext.resources
         val swatch = BitmapFactory.decodeResource(resources, R.drawable.picture_colors_78)
-            .withTransparentBackground()
         val flag = BitmapFactory.decodeResource(resources, R.drawable.picture_udmurt_71)
-            .withTransparentBackground(preserveRectangle = true)
 
         assertEquals(0, Color.alpha(swatch.getPixel(0, 0)))
-        assertTrue(Color.red(swatch.getPixel(128, 128)) > 240)
-        assertEquals(255, Color.alpha(swatch.getPixel(128, 128)))
+        val swatchCenter = swatch.getPixel(swatch.width / 2, swatch.height / 2)
+        assertTrue(Color.red(swatchCenter) > 240)
+        assertEquals(255, Color.alpha(swatchCenter))
         assertEquals(0, Color.alpha(flag.getPixel(0, 0)))
-        assertTrue(Color.green(flag.getPixel(128, 78)) > 230)
-        assertEquals(255, Color.alpha(flag.getPixel(128, 78)))
+        val whiteStripe = flag.getPixel(flag.width / 2, flag.height * 3 / 8)
+        assertTrue(Color.green(whiteStripe) > 230)
+        assertEquals(255, Color.alpha(whiteStripe))
+    }
+
+    @Test
+    fun hareResourceHasTransparentGapsBetweenEarsAndLegs() {
+        val resources = InstrumentationRegistry.getInstrumentation().targetContext.resources
+        val hare = BitmapFactory.decodeResource(resources, R.drawable.picture_animals_wild_21)
+
+        assertEquals(640, hare.width)
+        assertEquals(640, hare.height)
+        assertEquals(0, Color.alpha(hare.getPixel(381, 100)))
+        assertEquals(0, Color.alpha(hare.getPixel(330, 520)))
+        assertEquals(0, Color.alpha(hare.getPixel(382, 520)))
+        assertEquals(255, Color.alpha(hare.getPixel(320, 320)))
     }
 
     @Test
