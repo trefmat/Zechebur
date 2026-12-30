@@ -190,7 +190,9 @@
     <string name="facts_play">Тодэтъёслэсь воштонзэ кутскыны</string>
     <string name="profile_error_old">Вуж паролез гожъя.</string>
     <string name="achievements_title">Медальёс</string>
-    <string name="no_achievements">Медаль басьтон понна шудыны кутскы!</string>
+    <string name="achievements_count_description">%1$d / %2$d медаль басьтэмын</string>
+    <string name="achievement_unlocked">Басьтэмын</string>
+    <string name="achievement_locked">Басьтымтэ</string>
     <string name="ach_first_word">Нырысетӥ кыл</string>
     <string name="ach_streak_3">3 нунал ӵош</string>
     <string name="ach_streak_7">7 нунал ӵош</string>

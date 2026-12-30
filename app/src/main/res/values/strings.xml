@@ -191,7 +191,9 @@
     <string name="facts_play">Включить смену фактов</string>
     <string name="profile_error_old">Введи старый пароль</string>
     <string name="achievements_title">Достижения</string>
-    <string name="no_achievements">Первые медали уже рядом — начни играть!</string>
+    <string name="achievements_count_description">Открыто %1$d из %2$d</string>
+    <string name="achievement_unlocked">Открыто</string>
+    <string name="achievement_locked">Закрыто</string>
     <string name="ach_first_word">Первое слово</string>
     <string name="ach_streak_3">3 дня подряд</string>
     <string name="ach_streak_7">Неделя подряд</string>
